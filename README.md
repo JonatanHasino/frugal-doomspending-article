@@ -129,6 +129,17 @@ Naskah mengikuti struktur `Paper Structure.docx`: Title, Abstract, Introduction,
 
 Detail lengkap ada di [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
+## Publikasi ke GitHub
+
+Repositori lokal ini sudah diinisialisasi sebagai Git repository dengan commit awal. Untuk membuat repo publik:
+
+```bash
+git remote add origin https://github.com/your-username/frugal-doomspending-article.git
+git push -u origin main
+```
+
+Panduan lengkap (termasuk release, Zenodo DOI, dan pemeriksaan data privat) ada di [`docs/GITHUB_PUBLISHING.md`](docs/GITHUB_PUBLISHING.md). Jangan lupa mengganti `your-username` dan metadata penulis.
+
 ## Sitasi
 
 Jika menggunakan kode, data, atau naskah ini, sitasi repositori:
