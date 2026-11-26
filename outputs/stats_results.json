@@ -1,0 +1,672 @@
+{
+  "generated_at_utc": "2026-11-26T17:20:00.029517+00:00",
+  "software": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1"
+  },
+  "data_quality": {
+    "n_raw": 3271,
+    "n_after_dedup": 3271,
+    "n_duplicate_ids": 0,
+    "n_empty_text": 30,
+    "n_short_text": 100,
+    "n_clean": 3171,
+    "n_dropped": 100,
+    "retention_rate": 0.9694283093855091,
+    "by_topic_raw": {
+      "Doom Spending": 2115,
+      "Frugal Living": 1156
+    },
+    "by_topic_clean": {
+      "Doom Spending": 2065,
+      "Frugal Living": 1106
+    },
+    "zero_likes": 1712,
+    "zero_replies": 2188,
+    "zero_engagement": 1369,
+    "has_media_rate": 0.09839167455061495,
+    "word_count_mean": 21.11005991800694,
+    "word_count_median": 14.0,
+    "word_count_max": 97,
+    "total_engagement_sum": 212296,
+    "max_likes": 58400,
+    "max_replies": 5800
+  },
+  "labels": {
+    "source": "lexicon",
+    "manual_file": null,
+    "n_manual_matched": 0,
+    "n_manual_missing": 3171,
+    "n_manual_invalid": 0
+  },
+  "annotation_sample": {
+    "n": 634,
+    "by_topic": {
+      "Doom Spending": 413,
+      "Frugal Living": 221
+    }
+  },
+  "descriptives": [
+    {
+      "metric": "likes",
+      "n": 3171,
+      "mean": 55.23683380637023,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr": 1.0,
+      "sd": 1170.1639073544438,
+      "skewness": 42.16077702334882,
+      "excess_kurtosis": 2000.401077228156,
+      "shapiro_w": 0.02137265720463033,
+      "shapiro_p": 1.672281729319481e-83,
+      "ks_d": 0.4811751778546408,
+      "ks_p": 0.0,
+      "outlier_pct": 15.610217596972564,
+      "top20_share_pct": 99.51871474571239,
+      "gini": 0.9868515965214022
+    },
+    {
+      "metric": "replies",
+      "n": 3171,
+      "mean": 7.336486912645853,
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "iqr": 1.0,
+      "sd": 160.58993565864193,
+      "skewness": 30.990646692020093,
+      "excess_kurtosis": 1011.1688200580568,
+      "shapiro_w": 0.020579321941374677,
+      "shapiro_p": 1.6057544275246082e-83,
+      "ks_d": 0.48408326828907833,
+      "ks_p": 0.0,
+      "outlier_pct": 4.225796278776412,
+      "top20_share_pct": 98.5041265474553,
+      "gini": 0.9835388690579212
+    },
+    {
+      "metric": "total_engagement",
+      "n": 3171,
+      "mean": 66.94922737306844,
+      "median": 1.0,
+      "q1": 0.0,
+      "q3": 2.0,
+      "iqr": 2.0,
+      "sd": 1348.770261358864,
+      "skewness": 39.433573518869,
+      "excess_kurtosis": 1802.007621582727,
+      "shapiro_w": 0.023420673351038666,
+      "shapiro_p": 1.857290861323225e-83,
+      "ks_d": 0.48020573669547884,
+      "ks_p": 0.0,
+      "outlier_pct": 11.668243456322926,
+      "top20_share_pct": 99.30757056185703,
+      "gini": 0.9854963189207615
+    }
+  ],
+  "chi_square": {
+    "crosstab": [
+      {
+        "topic": "Doom Spending",
+        "Negatif": 325,
+        "Netral": 1351,
+        "Positif": 389
+      },
+      {
+        "topic": "Frugal Living",
+        "Negatif": 100,
+        "Netral": 715,
+        "Positif": 291
+      }
+    ],
+    "percentages": [
+      {
+        "topic": "Doom Spending",
+        "Negatif": 15.738498789346247,
+        "Netral": 65.42372881355932,
+        "Positif": 18.837772397094433
+      },
+      {
+        "topic": "Frugal Living",
+        "Negatif": 9.041591320072333,
+        "Netral": 64.64737793851718,
+        "Positif": 26.31103074141049
+      }
+    ],
+    "adjusted_residuals": [
+      {
+        "topic": "Doom Spending",
+        "Negatif": 5.27552006742473,
+        "Netral": 0.43726776401600226,
+        "Positif": -4.886572966835816
+      },
+      {
+        "topic": "Frugal Living",
+        "Negatif": -5.275520067424729,
+        "Netral": -0.4372677640160023,
+        "Positif": 4.886572966835813
+      }
+    ],
+    "chi2": 42.92560516146001,
+    "p_value": 4.77334992712071e-10,
+    "dof": 2,
+    "cramers_v": 0.11634831344483235,
+    "n": 3171,
+    "min_expected": 148.23399558498897
+  },
+  "kruskal_wallis": {
+    "summary": [
+      {
+        "kuadran": "Frugal-Positif",
+        "n": 291,
+        "median": 0.0,
+        "iqr": 1.0,
+        "mean": 21.477663230240548,
+        "mean_rank": 631.6357388316151
+      },
+      {
+        "kuadran": "Frugal-Negatif",
+        "n": 100,
+        "median": 0.0,
+        "iqr": 1.0,
+        "mean": 22.06,
+        "mean_rank": 610.35
+      },
+      {
+        "kuadran": "Doom-Positif",
+        "n": 389,
+        "median": 0.0,
+        "iqr": 0.0,
+        "mean": 0.6323907455012854,
+        "mean_rank": 504.73136246786635
+      },
+      {
+        "kuadran": "Doom-Negatif",
+        "n": 325,
+        "median": 0.0,
+        "iqr": 0.0,
+        "mean": 2.566153846153846,
+        "mean_rank": 522.7184615384615
+      }
+    ],
+    "h_stat": 55.16332733029837,
+    "p_value": 6.336802060881769e-12,
+    "dof": 3,
+    "epsilon_squared": 0.04737813563151533,
+    "n": 1105
+  },
+  "dunn": [
+    {
+      "pair": "Frugal-Positif vs Frugal-Negatif",
+      "group_a": "Frugal-Positif",
+      "group_b": "Frugal-Negatif",
+      "z": 0.7470967514943911,
+      "p_raw": 0.4550051609576915,
+      "p_bonferroni": 1.0,
+      "significant": false,
+      "n_a": 291,
+      "n_b": 100
+    },
+    {
+      "pair": "Frugal-Positif vs Doom-Positif",
+      "group_a": "Frugal-Positif",
+      "group_b": "Doom-Positif",
+      "z": 6.661521609449431,
+      "p_raw": 2.710069412666315e-11,
+      "p_bonferroni": 1.626041647599789e-10,
+      "significant": true,
+      "n_a": 291,
+      "n_b": 389
+    },
+    {
+      "pair": "Frugal-Positif vs Doom-Negatif",
+      "group_a": "Frugal-Positif",
+      "group_b": "Doom-Negatif",
+      "z": 5.490660590192246,
+      "p_raw": 4.0043321037022007e-08,
+      "p_bonferroni": 2.40259926222132e-07,
+      "significant": true,
+      "n_a": 291,
+      "n_b": 325
+    },
+    {
+      "pair": "Frugal-Negatif vs Doom-Positif",
+      "group_a": "Frugal-Negatif",
+      "group_b": "Doom-Positif",
+      "z": 3.832577405706256,
+      "p_raw": 0.00012680768051552682,
+      "p_bonferroni": 0.000760846083093161,
+      "significant": true,
+      "n_a": 100,
+      "n_b": 389
+    },
+    {
+      "pair": "Frugal-Negatif vs Doom-Negatif",
+      "group_a": "Frugal-Negatif",
+      "group_b": "Doom-Negatif",
+      "z": 3.117723918017453,
+      "p_raw": 0.0018225344170197243,
+      "p_bonferroni": 0.010935206502118346,
+      "significant": true,
+      "n_a": 100,
+      "n_b": 325
+    },
+    {
+      "pair": "Doom-Positif vs Doom-Negatif",
+      "group_a": "Doom-Positif",
+      "group_b": "Doom-Negatif",
+      "z": -0.9737747407980964,
+      "p_raw": 0.3301683974342694,
+      "p_bonferroni": 1.0,
+      "significant": false,
+      "n_a": 389,
+      "n_b": 325
+    }
+  ],
+  "logistic": {
+    "table": [
+      {
+        "variable": "const",
+        "beta": -1.6526753331386206,
+        "se": 0.08968642090364758,
+        "z": -18.42726375394255,
+        "p": 7.939863735467579e-76,
+        "ci_lower": -1.82845748801207,
+        "ci_upper": -1.476893178265171,
+        "vif": null,
+        "ratio": 0.19153679781317084,
+        "ratio_ci_lower": 0.16066119856412295,
+        "ratio_ci_upper": 0.22834601785870073
+      },
+      {
+        "variable": "is_doom",
+        "beta": -0.8600241385308444,
+        "se": 0.10273112689682151,
+        "z": -8.37160230311319,
+        "p": 5.683999472309373e-17,
+        "ci_lower": -1.0613734473398286,
+        "ci_upper": -0.6586748297218601,
+        "vif": 1.0638263506236099,
+        "ratio": 0.42315186793005327,
+        "ratio_ci_lower": 0.34598029813921705,
+        "ratio_ci_upper": 0.5175367045340926
+      },
+      {
+        "variable": "sent_Positif",
+        "beta": -0.13218869504672337,
+        "se": 0.12329874476292209,
+        "z": -1.0721008985200524,
+        "p": 0.28367471533971733,
+        "ci_lower": -0.37384979412104724,
+        "ci_upper": 0.10947240402760053,
+        "vif": 1.1839316443499122,
+        "ratio": 0.8761756494748001,
+        "ratio_ci_lower": 0.6880802577671093,
+        "ratio_ci_upper": 1.1156892819796922
+      },
+      {
+        "variable": "sent_Negatif",
+        "beta": 0.10381774676455546,
+        "se": 0.14167793229832493,
+        "z": 0.7327728819894904,
+        "p": 0.46369696358159185,
+        "ci_lower": -0.1738658979442655,
+        "ci_upper": 0.3815013914733764,
+        "vif": 1.0823515665130317,
+        "ratio": 1.1093982450698825,
+        "ratio_ci_lower": 0.8404095907558539,
+        "ratio_ci_upper": 1.4644816999972607
+      },
+      {
+        "variable": "word_count",
+        "beta": 0.022975630436041155,
+        "se": 0.0024214636977164215,
+        "z": 9.488323305324993,
+        "p": 2.3478012587334203e-21,
+        "ci_lower": 0.018229648798645783,
+        "ci_upper": 0.027721612073436527,
+        "vif": 1.1593248568380559,
+        "ratio": 1.0232416032916791,
+        "ratio_ci_lower": 1.0183968231444327,
+        "ratio_ci_upper": 1.0281094313257038
+      },
+      {
+        "variable": "has_media",
+        "beta": 1.3774883257238884,
+        "se": 0.136715515345062,
+        "z": 10.0755815625402,
+        "p": 7.084045629693053e-24,
+        "ci_lower": 1.1095308395197336,
+        "ci_upper": 1.645445811928043,
+        "vif": 1.0256284966222724,
+        "ratio": 3.9649304966851866,
+        "ratio_ci_lower": 3.032935127290497,
+        "ratio_ci_upper": 5.183320177899243
+      }
+    ],
+    "ame": [
+      {
+        "variable": "is_doom",
+        "dy_dx": -0.11988172420183957,
+        "se": 0.014023111569733559,
+        "z": -8.548867603719518,
+        "p": 1.2430200218722183e-17,
+        "ci_lower": -0.14736651782970428,
+        "ci_upper": -0.09239693057397486
+      },
+      {
+        "variable": "sent_Positif",
+        "dy_dx": -0.01842623709290694,
+        "se": 0.0171801489911368,
+        "z": -1.072530692394635,
+        "p": 0.2834817358720242,
+        "ci_lower": -0.052098710364567216,
+        "ci_upper": 0.015246236178753331
+      },
+      {
+        "variable": "sent_Negatif",
+        "dy_dx": 0.01447151298118866,
+        "se": 0.019746198060103987,
+        "z": 0.7328759155124392,
+        "p": 0.4636341138133061,
+        "ci_lower": -0.024230324048209833,
+        "ci_upper": 0.05317335001058715
+      },
+      {
+        "variable": "word_count",
+        "dy_dx": 0.003202652190672272,
+        "se": 0.0003259097561847073,
+        "z": 9.826806746028153,
+        "p": 8.631221794845444e-23,
+        "ci_lower": 0.0025638808063400157,
+        "ci_upper": 0.0038414235750045284
+      },
+      {
+        "variable": "has_media",
+        "dy_dx": 0.19201283796264207,
+        "se": 0.01829185539034966,
+        "z": 10.49717668684082,
+        "p": 8.900234200097014e-26,
+        "ci_lower": 0.1561614601871419,
+        "ci_upper": 0.22786421573814225
+      }
+    ],
+    "metrics": {
+      "n": 3171,
+      "events": 587,
+      "event_rate": 0.18511510564490696,
+      "threshold": 2.0,
+      "rule": "gt_q3",
+      "llf": -1411.021381561965,
+      "llnull": -1519.104896424212,
+      "llr": 216.1670297244941,
+      "llr_pvalue": 9.838797927278507e-45,
+      "df_model": 5,
+      "cox_snell": 0.06589832533978335,
+      "nagelkerke": 0.10691046775024214,
+      "auc": 0.6774660998623425,
+      "brier": 0.13888830654884748,
+      "hosmer_lemeshow": {
+        "statistic": 13.453925647143382,
+        "p_value": 0.09715663981812579,
+        "dof": 8,
+        "groups": 10
+      }
+    }
+  },
+  "negative_binomial": {
+    "table": [
+      {
+        "variable": "const",
+        "beta": 3.9958346086951284,
+        "se": 0.03573710504503631,
+        "z": 111.81192778932517,
+        "p": 0.0,
+        "ci_lower": 3.9257911698951324,
+        "ci_upper": 4.065878047495124,
+        "vif": null,
+        "irr": 54.3712003689535,
+        "irr_ci_lower": 50.69316910661836,
+        "irr_ci_upper": 58.3160903462816
+      },
+      {
+        "variable": "is_doom",
+        "beta": -1.4360513459807807,
+        "se": 0.039030456066484275,
+        "z": -36.79309674308233,
+        "p": 2.3806287231495592e-296,
+        "ci_lower": -1.5125496341712628,
+        "ci_upper": -1.3595530577902986,
+        "vif": null,
+        "irr": 0.23786515393549565,
+        "irr_ci_lower": 0.22034745574845482,
+        "irr_ci_upper": 0.2567755151271076
+      },
+      {
+        "variable": "sent_Positif",
+        "beta": -0.008688718238309356,
+        "se": 0.047840754208022154,
+        "z": -0.1816175012736817,
+        "p": 0.8558829132431937,
+        "ci_lower": -0.10245487347926581,
+        "ci_upper": 0.0850774370026471,
+        "vif": null,
+        "irr": 0.9913489195869674,
+        "irr_ci_lower": 0.9026188808835348,
+        "irr_ci_upper": 1.088801376949099
+      },
+      {
+        "variable": "sent_Negatif",
+        "beta": -0.2505929650247956,
+        "se": 0.0555432961989258,
+        "z": -4.511668953302812,
+        "p": 6.431952011096611e-06,
+        "ci_lower": -0.35945582515733066,
+        "ci_upper": -0.14173010489226057,
+        "vif": null,
+        "irr": 0.7783391183348082,
+        "irr_ci_lower": 0.6980560872948856,
+        "irr_ci_upper": 0.8678554548214812
+      },
+      {
+        "variable": "word_count",
+        "beta": 0.01451740327333186,
+        "se": 0.0010158309914263803,
+        "z": 14.291160041245869,
+        "p": 2.484363186462864e-46,
+        "ci_lower": 0.01252641111575654,
+        "ci_upper": 0.016508395430907184,
+        "vif": null,
+        "irr": 1.0146232925642373,
+        "irr_ci_lower": 1.0126051952204942,
+        "irr_ci_upper": 1.0166454119265402
+      },
+      {
+        "variable": "has_media",
+        "beta": 1.873281322698853,
+        "se": 0.060807823738444,
+        "z": 30.806583882305997,
+        "p": 2.138967814472594e-208,
+        "ci_lower": 1.754100178193243,
+        "ci_upper": 1.9924624672044629,
+        "vif": null,
+        "irr": 6.509621561774302,
+        "irr_ci_lower": 5.778246010227122,
+        "irr_ci_upper": 7.333570222263916
+      }
+    ],
+    "metrics": {
+      "n": 3171,
+      "alpha": 1.0,
+      "aic": 28782.118053077964,
+      "deviance": 20506.018496631845,
+      "llf": -14385.059026538982
+    }
+  },
+  "zero_inflated_negative_binomial": {
+    "table": [
+      {
+        "variable": "const",
+        "beta": 4.0100938144475755,
+        "se": 0.16465038354437778,
+        "z": 24.355204817161848,
+        "p": 5.106073003012574e-131,
+        "ci_lower": 3.6873849926598887,
+        "ci_upper": 4.332802636235263,
+        "irr": 55.15204437934679,
+        "irr_ci_lower": 39.940266187895475,
+        "irr_ci_upper": 76.15742931986989
+      },
+      {
+        "variable": "is_doom",
+        "beta": -1.4484635061105022,
+        "se": 0.14268236705941226,
+        "z": -10.151664399479502,
+        "p": 3.2575962427441665e-24,
+        "ci_lower": -1.7281158067758744,
+        "ci_upper": -1.16881120544513,
+        "irr": 0.2349309809383266,
+        "irr_ci_lower": 0.17761876294777598,
+        "irr_ci_upper": 0.310736123192527
+      },
+      {
+        "variable": "sent_Positif",
+        "beta": -0.040498151024615646,
+        "se": 0.16931122339091703,
+        "z": -0.23919354082694694,
+        "p": 0.8109555109935317,
+        "ci_lower": -0.3723420510492286,
+        "ci_upper": 0.2913457489999973,
+        "irr": 0.9603109401010611,
+        "irr_ci_lower": 0.6891184885045303,
+        "irr_ci_upper": 1.338227194686159
+      },
+      {
+        "variable": "sent_Negatif",
+        "beta": -0.2968502184510091,
+        "se": 0.2037106357772699,
+        "z": -1.4572151194676688,
+        "p": 0.14505700832411364,
+        "ci_lower": -0.6961157278422148,
+        "ci_upper": 0.10241529094019647,
+        "irr": 0.743155314980411,
+        "irr_ci_lower": 0.49851792724875316,
+        "irr_ci_upper": 1.1078434535575976
+      },
+      {
+        "variable": "word_count",
+        "beta": 0.01491613240913012,
+        "se": 0.004486581817155293,
+        "z": 3.3246094726491937,
+        "p": 0.0008854246462787536,
+        "ci_lower": 0.0061225936338134765,
+        "ci_upper": 0.023709671184446765,
+        "irr": 1.0150279330984666,
+        "irr_ci_lower": 1.0061413750209183,
+        "irr_ci_upper": 1.0239929800608043
+      },
+      {
+        "variable": "has_media",
+        "beta": 1.8741898963966397,
+        "se": 0.18467056633803486,
+        "z": 10.148828443867886,
+        "p": 3.353650461991048e-24,
+        "ci_lower": 1.5122422373694766,
+        "ci_upper": 2.2361375554238028,
+        "irr": 6.515538720388162,
+        "irr_ci_lower": 4.536892187132867,
+        "irr_ci_upper": 9.357120042939682
+      }
+    ],
+    "metrics": {
+      "n": 3171,
+      "alpha": 8.833123137654168,
+      "aic": 15938.164387622655,
+      "llf": -7961.082193811328,
+      "converged": true,
+      "inflation": "intercept-only logit"
+    }
+  },
+  "sensitivity": [
+    {
+      "rule": "gt_q3",
+      "label": "E > Q3 (utama)",
+      "n_events": 587,
+      "event_rate": 0.18511510564490696,
+      "is_doom_or": 0.42315186793005327,
+      "is_doom_or_low": 0.42315186793005327,
+      "is_doom_or_high": 0.42315186793005327,
+      "is_doom_p": 5.683999472309373e-17,
+      "media_or": 3.9649304966851866,
+      "word_or": 1.0232416032916791,
+      "auc": 0.6774660998623425
+    },
+    {
+      "rule": "ge_q3",
+      "label": "E ≥ Q3",
+      "n_events": 938,
+      "event_rate": 0.2958057395143488,
+      "is_doom_or": 0.7243279475163933,
+      "is_doom_or_low": 0.7243279475163933,
+      "is_doom_or_high": 0.7243279475163933,
+      "is_doom_p": 0.00017228428113717502,
+      "media_or": 2.584997810730976,
+      "word_or": 1.0169969687666292,
+      "auc": 0.610506819112804
+    },
+    {
+      "rule": "ge_p90",
+      "label": "E ≥ P90",
+      "n_events": 329,
+      "event_rate": 0.10375275938189846,
+      "is_doom_or": 0.29621838183742794,
+      "is_doom_or_low": 0.29621838183742794,
+      "is_doom_or_high": 0.29621838183742794,
+      "is_doom_p": 8.316728871274492e-20,
+      "media_or": 5.4629630688025586,
+      "word_or": 1.0266102870939693,
+      "auc": 0.7308468927870908
+    },
+    {
+      "rule": "random_top20",
+      "label": "20% teratas (tie acak)",
+      "n_events": 634,
+      "event_rate": 0.1999369284137496,
+      "is_doom_or": 0.4715846211323086,
+      "is_doom_or_low": 0.4466555373667536,
+      "is_doom_or_high": 0.4946644194372084,
+      "is_doom_p": 3.380209231643592e-14,
+      "media_or": 3.628451553511524,
+      "word_or": 1.021809896807548,
+      "auc": 0.6629699065813345
+    },
+    {
+      "rule": "random_top25",
+      "label": "25% teratas (tie acak)",
+      "n_events": 793,
+      "event_rate": 0.250078839482813,
+      "is_doom_or": 0.61017730762505,
+      "is_doom_or_low": 0.5814363901249573,
+      "is_doom_or_high": 0.6587644158300097,
+      "is_doom_p": 5.174994901092892e-08,
+      "media_or": 2.9472451676708866,
+      "word_or": 1.018813915514723,
+      "auc": 0.6289244249249902
+    }
+  ],
+  "lexicon": [
+    {
+      "Kategori": "Positif",
+      "Kata/frasa": "aamiin, alhamdulillah, aman, amin, bagus, bahagia, balance, bangga, berkah, bersyukur, bijak, congrats, cukup, doa, doain, enak, happy, hebat, hemat, keren, lunas, mantap, mantep, membantu, motivasi, nabung, ngebantu, oke, positif, rejeki, rezeki, salut, saving, sehat, seimbang, selamat, semangat, senang, seneng, setuju, sukses, syukur, tenang, terbantu, terharu, worth"
+    },
+    {
+      "Kategori": "Negatif",
+      "Kata/frasa": "anjing, anjlok, anzyng, bangkrut, beban, benalu, bodoh, boncos, boros, cape, capek, culas, denda, dengki, dosa, egois, gagal, galbay, gengsi, gila, goblok, haram, hujat, hutang, iri, jebakan, julid, kalap, kikir, konsumtif, licik, lingkaran setan, mencekik, menyesal, mepet, minus, miskin, ngeri, nyesel, nyungsep, nyusahin, panik, parasit, pelit, pusing, riba, rugi, sampah, sedih, sirik, stres, stress, susah, takut, telbay, teror, toxic, utang"
+    }
+  ]
+}

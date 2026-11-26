@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite this repository."
+title: "Nabung Ekstrem atau Healing Dulu? Pemodelan Regresi Logistik dan Analisis Sentimen Non-Parametrik terhadap Wacana Frugal Living vs. Doom Spending di Threads"
+abstract: >-
+  Reproducible analysis of 3,171 public Threads posts comparing frugal living
+  and doom spending discourse. The repository contains the cleaned dataset, the
+  full statistical pipeline (descriptive and non-parametric tests, logistic
+  regression, negative binomial robustness checks), publication figures, and
+  the revised manuscript.
+authors:
+  - family-names: "[Nama Belakang]"
+    given-names: "[Nama Depan]"
+    affiliation: "[Nama Universitas]"
+date-released: "2026-11-26"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/your-username/frugal-doomspending-article"
+keywords:
+  - frugal living
+  - doom spending
+  - sentiment analysis
+  - logistic regression
+  - Kruskal-Wallis
+  - Pareto
+  - Threads
+  - reproducibility

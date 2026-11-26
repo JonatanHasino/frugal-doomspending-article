@@ -1,0 +1,35 @@
+# Python
+.venv/
+.venv-analysis/
+.venv*/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local scratch
+*.log
+~$*.docx
+scratch/
+
+# Private/source material that should not be pushed
+archive/source_data/
+archive/original/STATISTIKA UAS_original.docx
+
+# Local virtual environment artefacts
+.env
+.env.*

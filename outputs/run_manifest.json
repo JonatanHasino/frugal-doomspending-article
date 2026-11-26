@@ -1,0 +1,86 @@
+{
+  "generated_at_utc": "2026-11-26T17:20:00.047100+00:00",
+  "runtime_seconds": 12.284,
+  "seed": 42,
+  "n_random_draws": 100,
+  "software": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1"
+  },
+  "inputs": {
+    "Doom Spending": {
+      "path": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\data\\raw\\doom_spending.json",
+      "sha256": "7e6529b736caeb6813dd7be08c77995952141192be3ff9b204b50a11732345cf",
+      "rows": 2115
+    },
+    "Frugal Living": {
+      "path": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\data\\raw\\frugal_living.json",
+      "sha256": "6f5439a548091927d5bf1fcbc9f2962e16b1b6a14889d93dcb6984979a1fe662",
+      "rows": 1156
+    }
+  },
+  "data_quality": {
+    "n_raw": 3271,
+    "n_after_dedup": 3271,
+    "n_duplicate_ids": 0,
+    "n_empty_text": 30,
+    "n_short_text": 100,
+    "n_clean": 3171,
+    "n_dropped": 100,
+    "retention_rate": 0.9694283093855091,
+    "by_topic_raw": {
+      "Doom Spending": 2115,
+      "Frugal Living": 1156
+    },
+    "by_topic_clean": {
+      "Doom Spending": 2065,
+      "Frugal Living": 1106
+    },
+    "zero_likes": 1712,
+    "zero_replies": 2188,
+    "zero_engagement": 1369,
+    "has_media_rate": 0.09839167455061495,
+    "word_count_mean": 21.11005991800694,
+    "word_count_median": 14.0,
+    "word_count_max": 97,
+    "total_engagement_sum": 212296,
+    "max_likes": 58400,
+    "max_replies": 5800
+  },
+  "outputs": {
+    "figures": [
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_1_pareto_lorenz.png",
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_2_quadrant_replies.png",
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_3_forest_logit.png",
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_4_model_diagnostics.png"
+    ],
+    "tables": {
+      "table_1_descriptives.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_1_descriptives.csv",
+      "table_1_descriptives.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_1_descriptives.md",
+      "table_2_crosstab.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_2_crosstab.csv",
+      "table_2_crosstab.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_2_crosstab.md",
+      "table_3_kruskal.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_3_kruskal.csv",
+      "table_3_kruskal.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_3_kruskal.md",
+      "table_4_dunn.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_4_dunn.csv",
+      "table_4_dunn.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_4_dunn.md",
+      "table_5_logit.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_5_logit.csv",
+      "table_5_logit.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_5_logit.md",
+      "table_6_negative_binomial.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_6_negative_binomial.csv",
+      "table_6_negative_binomial.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_6_negative_binomial.md",
+      "table_7_ame.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_7_ame.csv",
+      "table_7_ame.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_7_ame.md",
+      "table_a1_lexicon.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_a1_lexicon.csv",
+      "table_a1_lexicon.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_a1_lexicon.md",
+      "table_b1_sensitivity.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_b1_sensitivity.csv",
+      "table_b1_sensitivity.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_b1_sensitivity.md",
+      "table_b2_zinb.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_b2_zinb.csv",
+      "table_b2_zinb.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_b2_zinb.md"
+    },
+    "processed_dataset": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\data\\processed\\analysis_dataset.csv",
+    "stats_results": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\stats_results.json"
+  }
+}

@@ -1,0 +1,7 @@
+﻿pair,group_a,group_b,z,p_raw,p_bonferroni,significant,n_a,n_b
+Frugal-Positif vs Frugal-Negatif,Frugal-Positif,Frugal-Negatif,0.7470967514943911,0.4550051609576915,1.0,False,291,100
+Frugal-Positif vs Doom-Positif,Frugal-Positif,Doom-Positif,6.661521609449431,2.710069412666315e-11,1.626041647599789e-10,True,291,389
+Frugal-Positif vs Doom-Negatif,Frugal-Positif,Doom-Negatif,5.490660590192246,4.0043321037022007e-08,2.40259926222132e-07,True,291,325
+Frugal-Negatif vs Doom-Positif,Frugal-Negatif,Doom-Positif,3.832577405706256,0.00012680768051552682,0.000760846083093161,True,100,389
+Frugal-Negatif vs Doom-Negatif,Frugal-Negatif,Doom-Negatif,3.117723918017453,0.0018225344170197243,0.010935206502118346,True,100,325
+Doom-Positif vs Doom-Negatif,Doom-Positif,Doom-Negatif,-0.9737747407980964,0.3301683974342694,1.0,False,389,325
