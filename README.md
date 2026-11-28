@@ -8,6 +8,15 @@
 
 Repositori ini berisi data olahan, pipeline statistika, tabel, gambar, dan naskah artikel tentang dua kutub wacana keuangan di Threads: disiplin hemat (_frugal living_) dan konsumsi impulsif berbasis tekanan psikologis (_doom spending_). Seluruh angka dalam naskah dapat direproduksi dengan satu perintah.
 
+## Anggota Kelompok 4 — "AI (Aldo Intelligence)" — Kelas 3TIMA
+
+| No. | Nama | NIM |
+|---:|---|---:|
+| 1 | Jonatan | 2532035 |
+| 2 | Kevin Li | 2532042 |
+| 3 | Vincent Yongky | 2532039 |
+| 4 | Aldo Kristian | 2532015 |
+
 ## Temuan utama
 
 - **3.171 unggahan bersih** (Doom Spending 2.065 [65,12%]; Frugal Living 1.106 [34,88%]) dari 3.271 unggahan mentah; 100 unggahan pendek/kosong dikeluarkan.
@@ -145,7 +154,7 @@ Panduan lengkap (termasuk release, Zenodo DOI, dan pemeriksaan data privat) ada 
 Jika menggunakan kode, data, atau naskah ini, sitasi repositori:
 
 ```bibtex
-@misc{jonathan2026frugal,
+@misc{jonatan2026frugal,
   title  = {Nabung Ekstrem atau Healing Dulu? Pemodelan Regresi Logistik dan Analisis Sentimen Non-Parametrik terhadap Wacana Frugal Living vs. Doom Spending di Threads},
   author = {Jonathan},
   year   = {2026},
