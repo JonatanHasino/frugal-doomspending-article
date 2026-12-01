@@ -7,16 +7,16 @@ This checklist maps the revised manuscript to the structure in `docs/reference/P
 | Structure component | Present in `paper.md` | Present in `STATISTIKA_UAS_revised.docx` | Notes |
 |---|---|---|---|
 | Title | ✅ Front matter + cover | ✅ | Descriptive title and subtitle |
-| Abstract | ✅ `## Abstrak` (Indonesian) and `## Abstract` (English) | ✅ | Indonesian abstract ~230 words; English abstract for broader reach |
+| Abstract | ✅ `## Abstrak` (Indonesian) and `## Abstract` (English) | ✅ | Indonesian abstract 246 words; English abstract 249 words (within 150–250) |
 | Keywords | ✅ `**Kata kunci:**` and `**Keywords:**` | ✅ | 7 keywords |
 | Introduction | ✅ Section 1 (1.1–1.5) | ✅ | Hook, background, problem, objectives, significance, scope, thesis, roadmap |
 | Literature Review | ✅ Section 2 (2.1–2.4) | ✅ | Behavioural economics, social comparison, social-media statistics, synthesis |
 | Methodology | ✅ Section 3 (3.1–3.6) | ✅ | Design, data, sentiment, reliability, variables, five-stage analysis, software, ethics |
-| Results | ✅ Section 4 (4.1–4.6) | ✅ | Tables 1–7, Figures 1–4, sensitivity summary |
+| Results | ✅ Section 4 (4.1–4.7) | ✅ | Tables 1–13, Figures 1–6, sensitivity summary |
 | Discussion | ✅ Section 5 (5.1–5.4) | ✅ | Interpretation, literature comparison, implications, limitations |
 | Conclusion | ✅ Section 6 | ✅ | Four findings, implications, limitations, future research |
 | References | ✅ `## Daftar Pustaka` | ✅ | APA 7 style; hanging indent in DOCX |
-| Appendices | ✅ Lampiran A–C | ✅ | Lexicon, sensitivity, reproducibility, figure placeholder |
+| Appendices | ✅ Lampiran A–D | ✅ | Lexicon, sensitivity, reproducibility, figure placeholder, contribution table |
 
 ## Additional quality checks
 
@@ -39,12 +39,12 @@ This checklist maps the revised manuscript to the structure in `docs/reference/P
 
 - An **English abstract** is added after the Indonesian abstract. This is optional in the reference structure but useful for GitHub and international readers.
 - **Appendix A–C** are added. The reference structure allows additional sections such as appendices.
-- **Table 7 (AME)** and **Appendix B** are added to improve statistical reporting; the reference structure does not prescribe a fixed number of tables.
-- A **cover page** with author placeholders is added. Fill `[Nama Mahasiswa]`, `[NIM]`, `[Nama Dosen]`, `[Program Studi]`, and `[Nama Universitas]` before submission.
+- **Table 7 (AME), Table 8–13 (ANOVA, correlation, regression)** and **Appendix B** are added to improve statistical reporting; the reference structure does not prescribe a fixed number of tables.
+- A **cover page** with the group identity is added: Kelompok 4 — AI (Aldo Intelligence), Kelas 3TIMA, Program Studi Teknologi Informasi, Universitas Internasional Batam, dosen Joni Bastian, S.Kom.
 
 ## Before submitting
 
-1. Fill all bracketed placeholders in the front matter.
+1. Verify the group metadata in the front matter (already filled).
 2. Complete the 20% manual annotation and report Cohen's κ.
 3. Replace `figures/figure_c1_example_posts.png`.
 4. Rebuild the DOCX with `python scripts/build_paper_docx.py`.

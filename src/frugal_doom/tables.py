@@ -25,9 +25,19 @@ def _metric_label(metric: str) -> str:
 
 
 def _p_table(value: float) -> str:
+    if pd.isna(value):
+        return "—"
+    if value <= 0:
+        return "<0,001"
     if value < 0.001:
         return fmt_sci(value, 2)
     return fmt_num(value, 4, thousands=False)
+
+
+def _p_phrase(value: float) -> str:
+    if value < 0.001:
+        return "p < 0,001"
+    return f"p = {fmt_num(value, 4, thousands=False)}"
 
 
 def descriptives_display(desc: pd.DataFrame) -> pd.DataFrame:
@@ -287,6 +297,48 @@ def write_all_tables(
             "Catatan. Efek marginal rata-rata (AME) dihitung pada seluruh observasi. pp = poin persentase. Interval kepercayaan 95%.",
         ),
         (
+            "table_8_anova_groups",
+            results["anova"]["group_table"],
+            anova_group_display(results["anova"]),
+            "Tabel 8. Statistik deskriptif log(1 + total engagement) per kuadran",
+            "Catatan. Mean log dan SD log dihitung pada skala logaritma natural; median/mean/IQR raw dikembalikan ke skala asli dengan expm1. Shapiro–Wilk per kelompok menguji normalitas dalam kelompok.",
+        ),
+        (
+            "table_9_anova",
+            results["anova"]["anova_table"],
+            anova_table_display(results["anova"]),
+            "Tabel 9. ANOVA one-way log(1 + total engagement) antar empat kuadran",
+            f"Catatan. Levene (median) = {fmt_num(results['anova']['levene_stat'], 3)}; {_p_phrase(results['anova']['levene_p'])}. Welch ANOVA F = {fmt_num(results['anova']['welch_f'], 3)}; {_p_phrase(results['anova']['welch_p'])}. Kruskal–Wallis H = {fmt_num(results['anova']['h_stat'], 3)}; {_p_phrase(results['anova']['h_p'])}. η² = {fmt_num(results['anova']['eta_squared'], 4)}.",
+        ),
+        (
+            "table_10_tukey",
+            results["anova"]["tukey_table"],
+            tukey_display(results["anova"]),
+            "Tabel 10. Post-hoc Tukey HSD untuk ANOVA log engagement",
+            "Catatan. Selisih mean log positif berarti kuadran pertama memiliki rata-rata log engagement lebih tinggi. p adj = p-value terkoreksi Tukey HSD. Jika asumsi ANOVA dilanggar, hasil Tukey dibaca sebagai eksploratif dan Kruskal–Wallis/Dunn menjadi inferensi utama.",
+        ),
+        (
+            "table_11_correlation",
+            results["correlation"],
+            correlation_display(results["correlation"]),
+            "Tabel 11. Korelasi Pearson dan Spearman antar variabel utama",
+            "Catatan. Pearson mengukur hubungan linear; Spearman mengukur hubungan monoton berbasis peringkat. p < 0,05 menandakan korelasi signifikan secara statistik. Spearman untuk panjang teks vs log engagement dan vs total engagement identik karena transformasi log bersifat monoton.",
+        ),
+        (
+            "table_12_regression",
+            results["multiple_linear"]["table"],
+            regression_compare_display(results["simple_linear"], results["multiple_linear"]),
+            "Tabel 12. Regresi linear sederhana dan berganda pada log(1 + total engagement)",
+            "Catatan. Model 1 = regresi sederhana panjang teks; Model 2 = regresi berganda dengan topik, sentimen, panjang teks, dan media. SE Model 2 robust HC3. Efek geometrik = 100 × (exp(β) − 1), yaitu perubahan persentase pada geometric mean engagement.",
+        ),
+        (
+            "table_13_model_comparison",
+            results["model_comparison"],
+            model_comparison_display(results["model_comparison"]),
+            "Tabel 13. Perbandingan model regresi linear sederhana dan berganda",
+            "Catatan. ΔR² = kenaikan R² dari Model 1 ke Model 2. AIC/BIC lebih rendah menunjukkan model yang lebih efisien; RMSE lebih rendah menunjukkan kesalahan prediksi lebih kecil.",
+        ),
+        (
             "table_a1_lexicon",
             results["lexicon"],
             lexicon_display(results["lexicon"]),
@@ -319,3 +371,148 @@ def write_all_tables(
             display, tables_dir / f"{name}.md", caption=caption, notes=notes
         )
     return written
+
+
+def anova_group_display(anova: dict[str, Any]) -> pd.DataFrame:
+    rows = []
+    for _, row in anova["group_table"].iterrows():
+        rows.append(
+            {
+                "Kuadran": row["label"],
+                "n": fmt_int(row["n"]),
+                "Mean log": fmt_num(row["mean_log"], 3),
+                "SD log": fmt_num(row["sd_log"], 3),
+                "Median raw": fmt_num(row["median_raw"], 2),
+                "Mean raw": fmt_num(row["mean_raw"], 2),
+                "IQR raw": fmt_num(row["iqr_raw"], 2),
+                "Shapiro–Wilk p": fmt_p(row["shapiro_p"]),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def anova_table_display(anova: dict[str, Any]) -> pd.DataFrame:
+    rows = []
+    for _, row in anova["anova_table"].iterrows():
+        rows.append(
+            {
+                "Sumber variasi": row["source"],
+                "SS": fmt_num(row["ss"], 2),
+                "df": fmt_int(row["df"]),
+                "MS": fmt_num(row["ms"], 3),
+                "F": fmt_num(row["f"], 3),
+                "p": _p_table(row["p"]) if not pd.isna(row["p"]) else "—",
+                "η²": fmt_num(row["eta_squared"], 4) if not pd.isna(row["eta_squared"]) else "—",
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def tukey_display(anova: dict[str, Any]) -> pd.DataFrame:
+    rows = []
+    for _, row in anova["tukey_table"].iterrows():
+        rows.append(
+            {
+                "Pasangan kuadran": f"{row['group1_label']} vs. {row['group2_label']}",
+                "Selisih mean log": fmt_num(row["meandiff"], 4),
+                "95% CI": f"[{fmt_num(row['lower'], 4)}; {fmt_num(row['upper'], 4)}]",
+                "p adj": _p_table(row["p_adj"]),
+                "Signifikan": "Ya" if row["reject"] else "Tidak",
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def correlation_display(correlation: pd.DataFrame) -> pd.DataFrame:
+    labels = {
+        "word_count": "Panjang teks",
+        "log_engagement": "log(1 + total engagement)",
+        "total_engagement": "Total engagement",
+        "replies": "Replies",
+        "likes": "Likes",
+    }
+    rows = []
+    for _, row in correlation.iterrows():
+        rows.append(
+            {
+                "Hubungan": f"{labels.get(row['x'], row['x'])} ↔ {labels.get(row['y'], row['y'])}",
+                "n": fmt_int(row["n"]),
+                "Pearson r": fmt_num(row["pearson_r"], 4),
+                "p (Pearson)": _p_table(row["pearson_p"]),
+                "Spearman ρ": fmt_num(row["spearman_rho"], 4),
+                "p (Spearman)": _p_table(row["spearman_p"]),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def regression_compare_display(
+    simple: dict[str, Any],
+    multiple: dict[str, Any],
+) -> pd.DataFrame:
+    simple_table = simple["table"].set_index("variable")
+    multiple_table = multiple["table"].set_index("variable")
+    labels = {
+        "Intercept": "Konstanta",
+        "word_count": "Panjang teks (per kata)",
+        "is_doom": "Topik: Doom Spending",
+        "sent_Positif": "Sentimen positif",
+        "sent_Negatif": "Sentimen negatif",
+        "has_media": "Keberadaan media",
+    }
+    order = ["Intercept", "is_doom", "sent_Positif", "sent_Negatif", "word_count", "has_media"]
+    rows = []
+    for variable in order:
+        simple_cell = "—"
+        simple_p = "—"
+        if variable in simple_table.index:
+            simple_cell = (
+                f"{fmt_num(simple_table.loc[variable, 'beta'], 4)} "
+                f"({fmt_num(simple_table.loc[variable, 'se'], 4)})"
+            )
+            simple_p = fmt_p(simple_table.loc[variable, "p"])
+        multiple_cell = "—"
+        multiple_p = "—"
+        ci = "—"
+        vif = "—"
+        effect = "—"
+        if variable in multiple_table.index:
+            row = multiple_table.loc[variable]
+            multiple_cell = f"{fmt_num(row['beta'], 4)} ({fmt_num(row['se'], 4)})"
+            multiple_p = fmt_p(row["p"])
+            ci = f"[{fmt_num(row['ci_lower'], 4)}; {fmt_num(row['ci_upper'], 4)}]"
+            vif = "—" if variable == "Intercept" else fmt_num(row["vif"], 4)
+            effect = "—" if variable == "Intercept" else fmt_num(row["pct_effect"], 2)
+        rows.append(
+            {
+                "Variabel": labels.get(variable, variable),
+                "Model 1 B (SE)": simple_cell,
+                "Model 1 p": simple_p,
+                "Model 2 B (SE)": multiple_cell,
+                "Model 2 p": multiple_p,
+                "Model 2 95% CI": ci,
+                "VIF": vif,
+                "Efek geometrik (%)": effect,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def model_comparison_display(comparison: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for _, row in comparison.iterrows():
+        rows.append(
+            {
+                "Model": row["model"],
+                "Prediktor": fmt_int(row["predictors"]),
+                "R²": fmt_num(row["r2"], 4),
+                "Adjusted R²": fmt_num(row["adj_r2"], 4),
+                "F": fmt_num(row["f"], 3),
+                "p (F)": _p_table(row["f_p"]),
+                "AIC": fmt_num(row["aic"], 3),
+                "BIC": fmt_num(row["bic"], 3),
+                "RMSE": fmt_num(row["rmse"], 4),
+                "ΔR²": "—" if pd.isna(row["delta_r2"]) else fmt_num(row["delta_r2"], 4),
+            }
+        )
+    return pd.DataFrame(rows)

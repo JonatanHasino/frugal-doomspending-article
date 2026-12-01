@@ -9,7 +9,7 @@ description = "Reproducible statistical analysis of frugal living vs. doom spend
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Jonathan" }]
+authors = [{ name = "Kelompok 4 — AI (Aldo Intelligence)" }]
 keywords = [
   "frugal living",
   "doom spending",

@@ -8,9 +8,8 @@ abstract: >-
   regression, negative binomial robustness checks), publication figures, and
   the revised manuscript.
 authors:
-  - family-names: "[Nama Belakang]"
-    given-names: "[Nama Depan]"
-    affiliation: "[Nama Universitas]"
+  - name: "Kelompok 4 — AI (Aldo Intelligence)"
+    affiliation: "Program Studi Teknologi Informasi, Universitas Internasional Batam"
 date-released: "2026-11-26"
 version: "1.0.0"
 license: MIT

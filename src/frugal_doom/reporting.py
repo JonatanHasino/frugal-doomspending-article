@@ -516,14 +516,40 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
     rule.paragraph_format.space_after = Pt(24)
     _add_bottom_border(rule, color="1F3A5F", size=10)
 
-    cover_lines = [
-        ("Disusun oleh", meta.get("author", "[Nama Mahasiswa]")),
-        ("NIM", meta.get("nim", "[NIM]")),
-        ("Mata kuliah", meta.get("course", "Statistika")),
-        ("Dosen pengampu", meta.get("lecturer", "[Nama Dosen]")),
-        ("Program studi", meta.get("program", "[Program Studi]")),
-        ("Institusi", meta.get("institution", "[Nama Universitas]")),
-    ]
+    members = [member.strip() for member in meta.get("members", "").split(";") if member.strip()]
+    if members:
+        paragraph = doc.add_paragraph()
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        paragraph.paragraph_format.space_after = Pt(3)
+        run = paragraph.add_run("Disusun oleh:")
+        _set_run_font(run, size=11, bold=True)
+        for member in members:
+            paragraph = doc.add_paragraph()
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            paragraph.paragraph_format.space_after = Pt(1)
+            paragraph.paragraph_format.line_spacing = 1.1
+            run = paragraph.add_run(member)
+            _set_run_font(run, size=11)
+        paragraph = doc.add_paragraph()
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        paragraph.paragraph_format.space_after = Pt(2)
+        run = paragraph.add_run(meta.get("author", ""))
+        _set_run_font(run, size=10.5, italic=True, color=MUTED)
+        cover_lines = [
+            ("Mata kuliah", meta.get("course", "Statistika")),
+            ("Dosen pengampu", meta.get("lecturer", "[Nama Dosen]")),
+            ("Program studi", meta.get("program", "[Program Studi]")),
+            ("Institusi", meta.get("institution", "[Nama Universitas]")),
+        ]
+    else:
+        cover_lines = [
+            ("Disusun oleh", meta.get("author", "[Nama Mahasiswa]")),
+            ("NIM", meta.get("nim", "[NIM]")),
+            ("Mata kuliah", meta.get("course", "Statistika")),
+            ("Dosen pengampu", meta.get("lecturer", "[Nama Dosen]")),
+            ("Program studi", meta.get("program", "[Program Studi]")),
+            ("Institusi", meta.get("institution", "[Nama Universitas]")),
+        ]
     for label, value in cover_lines:
         paragraph = doc.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER

@@ -5,6 +5,14 @@ import pytest
 
 from frugal_doom.config import RAW_FILES
 from frugal_doom.data import add_labels, clean_posts, load_raw_dataset
+from frugal_doom.linear import (
+    add_linear_features,
+    anova_analysis,
+    compare_linear_models,
+    correlation_pairs,
+    fit_multiple_linear,
+    fit_simple_linear,
+)
 from frugal_doom.models import (
     fit_logistic,
     fit_negative_binomial,
@@ -78,3 +86,32 @@ def test_negative_binomial_reproduces_table_6(analysis_df: pd.DataFrame) -> None
     table = result["table"].set_index("variable")
     assert round(table.loc["has_media", "irr"], 4) == 6.5096
     assert round(table.loc["is_doom", "irr"], 4) == 0.2379
+
+
+def test_linear_complements_reproduce_tables_8_to_13(analysis_df: pd.DataFrame) -> None:
+    linear_df = add_linear_features(analysis_df)
+    anova = anova_analysis(linear_df)
+    assert round(anova["f_stat"], 4) == 9.2257
+    assert round(anova["eta_squared"], 4) == 0.0245
+    assert round(anova["levene_p"], 4) == 0.0068
+    assert round(anova["h_stat"], 4) == 39.1744
+
+    correlation = correlation_pairs(linear_df)
+    word_corr = correlation[correlation["x"] == "word_count"].iloc[0]
+    assert round(word_corr["pearson_r"], 4) == 0.1603
+    assert round(word_corr["spearman_rho"], 4) == 0.1843
+
+    simple = fit_simple_linear(linear_df)
+    assert round(simple["metrics"]["r2"], 4) == 0.0257
+    assert round(simple["table"].set_index("variable").loc["word_count", "beta"], 4) == 0.0108
+
+    multiple = fit_multiple_linear(linear_df)
+    table = multiple["table"].set_index("variable")
+    assert round(multiple["metrics"]["r2"], 4) == 0.0898
+    assert round(multiple["metrics"]["adj_r2"], 4) == 0.0883
+    assert round(table.loc["is_doom", "beta"], 4) == -0.4461
+    assert round(table.loc["has_media", "beta"], 4) == 0.9435
+    assert round(table.loc["word_count", "beta"], 4) == 0.0131
+
+    comparison = compare_linear_models(simple, multiple)
+    assert round(comparison.loc[1, "delta_r2"], 4) == 0.0641

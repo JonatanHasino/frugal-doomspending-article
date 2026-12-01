@@ -59,6 +59,8 @@ FIGURE_FILES = {
     "quadrant_replies": FIGURES_DIR / "figure_2_quadrant_replies.png",
     "forest_logit": FIGURES_DIR / "figure_3_forest_logit.png",
     "model_diagnostics": FIGURES_DIR / "figure_4_model_diagnostics.png",
+    "linear_descriptives": FIGURES_DIR / "figure_5_linear_descriptives.png",
+    "linear_diagnostics": FIGURES_DIR / "figure_6_linear_diagnostics.png",
 }
 
 

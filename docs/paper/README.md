@@ -5,8 +5,10 @@
 | File | Description |
 |---|---|
 | `paper.md` | Single source of truth for the manuscript (Markdown) |
-| `STATISTIKA_UAS_revised.docx` | Generated Word manuscript |
-| `STATISTIKA_UAS_revised.pdf` | PDF export for review |
+| `STATISTIKA_UAS_revised.docx` | Generated Word manuscript (latest build) |
+| `STATISTIKA_UAS_revised.pdf` | Latest PDF export for review |
+| `STATISTIKA_UAS_draft.pdf` | Earlier draft PDF (archived locally) |
+| `STATISTIKA_UAS_final.pdf` | Earlier final PDF from the group (archived) |
 | `FIGURE_PLACEMENT.md` | Exact figure/table placement and replacement workflow |
 | `PAPER_STRUCTURE_CHECKLIST.md` | Mapping to `Paper Structure.docx` |
 
@@ -35,7 +37,7 @@ manually; edit `paper.md` and rebuild.
 
 ## Before submission
 
-1. Fill author metadata in the YAML front matter.
+1. Verify the group metadata in the YAML front matter (already filled for Kelompok 4).
 2. Complete the 20% manual annotation and update Cohen's κ.
 3. Replace `figures/figure_c1_example_posts.png`.
 4. Rebuild the DOCX and check the PDF.

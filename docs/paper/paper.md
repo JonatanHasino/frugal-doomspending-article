@@ -1,26 +1,26 @@
 ---
 title: "Nabung Ekstrem atau Healing Dulu? Pemodelan Regresi Logistik dan Analisis Sentimen Non-Parametrik terhadap Wacana Frugal Living vs. Doom Spending di Threads"
-subtitle: "Artikel Ilmiah — Mata Kuliah Statistika"
-author: "[Nama Mahasiswa]"
-nim: "[NIM]"
-course: "Statistika"
-lecturer: "[Nama Dosen]"
-program: "[Program Studi]"
-institution: "[Nama Universitas]"
-date: "November 2026"
+subtitle: "Artikel Ilmiah — UAS Ganjil 2026/2027"
+author: "Kelompok 4 — AI (Aldo Intelligence) — Kelas 3TIMA"
+members: "Jonatan (2532035); Kevin Li (2532042); Vincent Yongky (2532039); Aldo Kristian (2532015)"
+course: "Statistika dan Probabilitas"
+lecturer: "Joni Bastian, S.Kom."
+program: "Teknologi Informasi"
+institution: "Universitas Internasional Batam"
+date: "Desember 2026"
 running_head: "Frugal Living vs. Doom Spending di Threads"
-doc_type: "ARTIKEL ILMIAH — STATISTIKA"
+doc_type: "ARTIKEL ILMIAH — UAS STATISTIKA DAN PROBABILITAS"
 ---
 
 ## Abstrak
 
-Polarisasi perilaku keuangan generasi produktif Indonesia di media sosial semakin menguat antara disiplin penghematan (*frugal living*) dan konsumsi impulsif berbasis tekanan psikologis (*doom spending*). Penelitian ini menganalisis distribusi interaksi, asosiasi topik–sentimen, perbedaan intensitas diskusi antar-kuadran, dan determinan keterlibatan tinggi pada 3.171 unggahan Threads (Doom Spending 2.065 [65,12%]; Frugal Living 1.106 [34,88%]). Alur analisis mencakup protokol reliabilitas pelabelan (Cohen's κ pada 20% sampel; hasil akhir menyusul), statistika eksploratif lanjutan, uji Chi-Square, Kruskal–Wallis dan Dunn's *post-hoc*, Regresi Logistik Biner, serta Regresi Binomial Negatif sebagai uji ketahanan. Distribusi interaksi sangat menceng kanan (likes g₁ = 42,161; *excess kurtosis* = 2.000,401; Shapiro–Wilk W = 0,0214; p < 0,001): 20% unggahan teratas menguasai 99,52% likes (Gini = 0,9869). Chi-Square menunjukkan asosiasi signifikan topik–sentimen (χ²(2) = 42,9256; p = 4,77 × 10⁻¹⁰; Cramér's V = 0,1163), dengan Doom Spending lebih banyak bersentimen negatif (z = +5,276) dan Frugal Living lebih banyak bersentimen positif (z = +4,887). Kruskal–Wallis (H(3) = 55,1633; p = 6,34 × 10⁻¹²; ε² = 0,0474) dan Dunn's *test* menunjukkan kedua kuadran Frugal Living memicu *replies* lebih tinggi daripada kuadran Doom Spending (pBonf ≤ 0,0109). Model logistik terkalibrasi baik (Hosmer–Lemeshow p = 0,0972; Nagelkerke R² = 0,1069; AUC = 0,6775): media visual (OR = 3,9649), panjang teks (OR = 1,0232 per kata), dan topik Frugal Living (OR = 2,36 kali Doom Spending) meningkatkan peluang *high-engagement*, sedangkan polaritas sentimen tidak signifikan (p > 0,28). Temuan menegaskan bahwa format konten dan nilai guna praktis lebih menentukan daya jangkau wacana finansial di Threads daripada valensi emosi semata.
+Polarisasi perilaku keuangan generasi produktif Indonesia di media sosial semakin menguat antara disiplin penghematan (*frugal living*) dan konsumsi impulsif berbasis tekanan psikologis (*doom spending*). Penelitian ini menganalisis distribusi interaksi, asosiasi topik–sentimen, perbedaan intensitas diskusi, serta determinan *engagement* pada 3.171 unggahan Threads (Doom Spending 2.065 [65,12%]; Frugal Living 1.106 [34,88%]). Data dikumpulkan melalui *scraping* dan dianalisis dengan Chi-Square, ANOVA satu arah versus Kruskal–Wallis, korelasi Pearson/Spearman, regresi linear sederhana dan berganda, serta regresi logistik. Distribusi interaksi sangat menceng kanan (likes g₁ = 42,161; *excess kurtosis* = 2.000,401; p < 0,001); 20% unggahan teratas menguasai 99,52% likes (Gini = 0,9869). Topik dan sentimen berasosiasi signifikan (χ²(2) = 42,9256; p = 4,77 × 10⁻¹⁰; Cramér's V = 0,1163), dengan Doom Spending lebih negatif (z = +5,276) dan Frugal Living lebih positif (z = +4,887). ANOVA menunjukkan perbedaan mean *log engagement* antar-kuadran (F(3, 1.101) = 9,226; p < 0,001; η² = 0,0245), tetapi asumsi homogenitas dan normalitas tidak terpenuhi; Kruskal–Wallis (H(3) = 39,174; p < 0,001) dan Dunn's *test* mengonfirmasi keunggulan kuadran Frugal (pBonf ≤ 0,0109). Regresi linear berganda (R² = 0,0898; adjusted R² = 0,0883) menunjukkan topik Doom Spending (β = −0,446), media (β = 0,944), dan panjang teks (β = 0,013) berpengaruh signifikan, sedangkan sentimen negatif tidak. Regresi logistik (AUC = 0,6775) dan uji sensitivitas memperkuat temuan bahwa format konten dan nilai guna praktis lebih menentukan *engagement* daripada valensi emosi.
 
 **Kata kunci:** frugal living, doom spending, regresi logistik biner, analisis sentimen non-parametrik, Kruskal–Wallis, Pareto, Threads.
 
 ## Abstract
 
-Financial-behaviour polarisation among Indonesian productive-age social-media users has intensified between strict saving discipline (*frugal living*) and psychologically driven impulsive consumption (*doom spending*). This study examines interaction distributions, topic–sentiment association, differences in discussion intensity across topic–sentiment quadrants, and determinants of high engagement in 3,171 Threads posts (Doom Spending 2,065 [65.12%]; Frugal Living 1,106 [34.88%]). The analysis combines advanced descriptive statistics, Chi-Square, Kruskal–Wallis with Dunn's *post-hoc* test, binary logistic regression, and negative binomial regression as a robustness check. Interaction metrics are extremely right-skewed (likes g₁ = 42.161; excess kurtosis = 2,000.401; Shapiro–Wilk W = 0.0214; p < 0.001); the top 20% of posts account for 99.52% of likes (Gini = 0.9869). Topic and sentiment are significantly associated (χ²(2) = 42.9256; p = 4.77 × 10⁻¹⁰; Cramér's V = 0.1163), with Doom Spending over-represented in negative sentiment (z = +5.276) and Frugal Living in positive sentiment (z = +4.887). Kruskal–Wallis (H(3) = 55.1633; p = 6.34 × 10⁻¹²; ε² = 0.0474) and Dunn's test show that both Frugal Living quadrants attract significantly more replies than either Doom Spending quadrant (pBonf ≤ 0.0109). The logistic model is well calibrated (Hosmer–Lemeshow p = 0.0972; Nagelkerke R² = 0.1069; AUC = 0.6775): media presence (OR = 3.9649), text length (OR = 1.0232 per word), and Frugal Living topic (OR = 2.36 relative to Doom Spending) increase the odds of high engagement, whereas sentiment valence is not significant (p > 0.28). Findings indicate that content format and practical utility matter more than emotional valence in shaping the reach of financial discourse on Threads.
+Financial polarisation among Indonesian productive-age social-media users has intensified between strict saving discipline (*frugal living*) and psychologically driven impulsive consumption (*doom spending*). This study examines interaction distributions, topic–sentiment association, and engagement determinants in 3,171 Threads posts (Doom Spending 2,065 [65.12%]; Frugal Living 1,106 [34.88%]). Data were collected through scraping and analysed with Chi-Square, one-way ANOVA versus Kruskal–Wallis, Pearson/Spearman correlation, simple and multiple linear regression, and logistic regression. Interactions are right-skewed (likes g₁ = 42.161; excess kurtosis = 2,000.401; p < 0.001); the top 20% of posts account for 99.52% of likes (Gini = 0.9869). Topic and sentiment are associated (χ²(2) = 42.9256; p = 4.77 × 10⁻¹⁰; Cramér's V = 0.1163), with Doom Spending more negative (z = +5.276) and Frugal Living more positive (z = +4.887). ANOVA indicates differences in mean log engagement across quadrants (F(3, 1,101) = 9.226; p < 0.001; η² = 0.0245), but homogeneity and normality assumptions are violated; Kruskal–Wallis (H(3) = 39.174; p < 0.001) and Dunn's test confirm the advantage of Frugal quadrants (pBonf ≤ 0.0109). Multiple linear regression (R² = 0.0898; adjusted R² = 0.0883) shows significant effects of Doom Spending (β = −0.446), media (β = 0.944), and text length (β = 0.013), whereas negative sentiment is not significant. Logistic regression (AUC = 0.6775) and sensitivity analyses reinforce that content format and practical utility matter more than emotional valence.
 
 **Keywords:** frugal living, doom spending, binary logistic regression, non-parametric sentiment analysis, Kruskal–Wallis, Pareto, Threads.
 
@@ -45,16 +45,19 @@ Meskipun dikotomi *frugal living* dan *doom spending* marak diperbincangkan seca
 3. **RQ3:** Kuadran kombinasi topik–sentimen manakah (Frugal–Positif, Frugal–Negatif, Doom–Positif, Doom–Negatif) yang secara signifikan paling memicu diskusi (*replies*)?
 4. **RQ4:** Bagaimana pengaruh kategori topik, polaritas sentimen, panjang teks, dan keberadaan media visual terhadap peluang sebuah unggahan mencapai tingkat interaksi tinggi (*high-engagement*/*viral tier*)?
 
-Hipotesis alternatif (H1) yang diuji mencakup:
+Pasangan hipotesis nol (H0) dan alternatif (H1) yang diuji mencakup:
 
-- **H1a:** Metrik interaksi tidak berdistribusi normal, bersifat menceng kanan ekstrem (*right-skewed*), dan menunjukkan ketimpangan distribusi setara atau melebihi Hukum Pareto 80/20.
-- **H1b:** Terdapat asosiasi signifikan antara kategori topik dan polaritas sentimen (χ², p < 0,05).
-- **H1c:** Terdapat perbedaan signifikan distribusi jumlah *replies* di antara empat kuadran topik–sentimen (Kruskal–Wallis, p < 0,05).
-- **H1d:** Kategori topik, polaritas sentimen, panjang teks, dan keberadaan media visual berpengaruh signifikan terhadap *odds* unggahan mencapai kuartil interaksi teratas (Y = 1).
+- **H0a/H1a (distribusi):** H0a: metrik interaksi berdistribusi normal dan ketimpangan tidak melebihi Pareto 80/20; H1a: metrik tidak normal, menceng kanan, dan ketimpangan setara atau melebihi Pareto 80/20.
+- **H0b/H1b (Chi-Square):** H0b: tidak ada asosiasi antara kategori topik dan polaritas sentimen; H1b: terdapat asosiasi (p < 0,05).
+- **H0c/H1c (replies):** H0c: tidak ada perbedaan distribusi jumlah *replies* di antara empat kuadran topik–sentimen; H1c: terdapat perbedaan (Kruskal–Wallis, p < 0,05).
+- **H0d/H1d (ANOVA):** H0d: μ Frugal–Positif = μ Frugal–Negatif = μ Doom–Positif = μ Doom–Negatif pada *log engagement*; H1d: minimal satu rata-rata berbeda (ANOVA, p < 0,05).
+- **H0e/H1e (korelasi):** H0e: tidak ada korelasi antara panjang teks dan *log engagement*; H1e: terdapat korelasi positif (Pearson/Spearman, p < 0,05).
+- **H0f/H1f (regresi linear berganda):** H0f: koefisien topik, sentimen, panjang teks, dan media secara simultan sama dengan nol; H1f: minimal satu koefisien berbeda dari nol (p < 0,05).
+- **H0g/H1g (regresi logistik):** H0g: tidak ada pengaruh prediktor terhadap *odds* unggahan mencapai kuartil interaksi teratas (Y = 1); H1g: minimal satu prediktor berpengaruh (p < 0,05).
 
 ### 1.3 Tujuan dan Signifikansi Penelitian
 
-Penelitian ini bertujuan menerapkan kerangka statistika bertingkat yang kebal terhadap pelanggaran asumsi normalitas untuk memetakan dinamika wacana keuangan digital di Threads. Secara teoritis, hasil studi ini menguji relevansi *negativity bias*, teori perbandingan sosial, dan ekonomi atensi pada ekosistem percakapan berbasis teks di Indonesia. Secara metodologis, studi ini menunjukkan bagaimana ukuran efek, model non-parametrik, regresi logistik, dan model cacah dapat digunakan secara komplementer untuk menghindari kesimpulan yang hanya bertumpu pada nilai p. Secara praktis, hasil pemodelan memberi panduan berbasis data bagi regulator (OJK), praktisi edukasi literasi finansial, dan kreator konten mengenai arsitektur pesan yang efektif memicu keterlibatan publik tanpa mengeksploitasi kecemasan finansial.
+Penelitian ini bertujuan menerapkan kerangka statistika bertingkat yang kebal terhadap pelanggaran asumsi normalitas untuk memetakan dinamika wacana keuangan digital di Threads. Secara teoritis, hasil studi ini menguji relevansi *negativity bias*, teori perbandingan sosial, dan ekonomi atensi pada ekosistem percakapan berbasis teks di Indonesia. Secara metodologis, studi ini membandingkan ANOVA dengan Kruskal–Wallis, korelasi Pearson/Spearman, regresi linear sederhana dan berganda, serta regresi logistik untuk menunjukkan bagaimana ukuran efek dan uji asumsi dapat digunakan secara komplementer. Secara praktis, hasil pemodelan memberi panduan berbasis data bagi regulator (OJK), praktisi edukasi literasi finansial, dan kreator konten mengenai arsitektur pesan yang efektif memicu keterlibatan publik tanpa mengeksploitasi kecemasan finansial.
 
 ### 1.4 Ruang Lingkup, Batasan, dan Tesis Utama
 
@@ -64,7 +67,7 @@ Tesis utama penelitian ini menegaskan bahwa meskipun topik *doom spending* lebih
 
 ### 1.5 Sistematika Penulisan
 
-Naskah ini diorganisasikan mengikuti struktur artikel ilmiah standar. Bagian 2 meninjau literatur ekonomi perilaku, perbandingan sosial, dan statistika media sosial. Bagian 3 menjelaskan desain penelitian, definisi variabel, protokol reliabilitas, dan lima tahap prosedur statistik. Bagian 4 memaparkan hasil empiris lengkap dari 3.171 observasi beserta visualisasi grafik. Bagian 5 membahas interpretasi substansi, implikasi teoritis–praktis, dan keterbatasan. Bagian 6 menyajikan kesimpulan dan rekomendasi riset mendatang. Tabel dan gambar utama diletakkan dekat dengan pembahasan hasil, sedangkan uji sensitivitas dan leksikon ditempatkan di lampiran.
+Naskah ini diorganisasikan mengikuti struktur artikel ilmiah standar. Bagian 2 meninjau literatur ekonomi perilaku, perbandingan sosial, dan statistika media sosial. Bagian 3 menjelaskan desain penelitian, definisi variabel, protokol reliabilitas, lima tahap prosedur utama, serta analisis pelengkap (ANOVA, korelasi, dan regresi linear). Bagian 4 memaparkan hasil empiris lengkap dari 3.171 observasi beserta visualisasi grafik. Bagian 5 membahas interpretasi substansi, implikasi teoritis–praktis, dan keterbatasan. Bagian 6 menyajikan kesimpulan dan rekomendasi riset mendatang. Tabel dan gambar utama diletakkan dekat dengan pembahasan hasil, sedangkan uji sensitivitas, leksikon, dan tabel kontribusi ditempatkan di lampiran.
 
 ## 2. Tinjauan Pustaka (Literature Review)
 
@@ -84,11 +87,11 @@ Literatur tentang *negativity bias* menunjukkan bahwa informasi negatif cenderun
 
 Secara statistik, metrik interaksi media sosial hampir selalu melanggar asumsi normalitas parametrik akibat distribusi *heavy-tailed*, *right-skewed*, *zero-inflation*, dan *overdispersion* ekstrem (varians jauh lebih besar daripada rata-rata). Pada data seperti ini, rata-rata aritmetika mudah tertarik oleh segelintir unggahan viral, sedangkan median dan statistik robust lebih menggambarkan pengalaman unggahan tipikal. Uji parametrik seperti ANOVA juga rentan terhadap pelanggaran normalitas dan heteroskedastisitas, sehingga uji berbasis peringkat seperti Kruskal–Wallis dan Dunn's *post-hoc* lebih tepat untuk perbandingan kelompok.
 
-Kesenjangan pada banyak studi deskriptif sebelumnya adalah ketergantungan pada rata-rata aritmetika dan uji parametrik yang bias terhadap *outlier*, tidak dilaporkannya ukuran efek (*effect size*) seperti Cramér's V dan ε², serta absennya kontrol variabel format konten (panjang teks dan keberadaan gambar) dalam model multivariat. Selain itu, definisi “viral” sering kali arbitrer dan tidak diuji ketahanannya terhadap ambang alternatif. Penelitian ini menjawab celah tersebut melalui integrasi statistika non-parametrik, Regresi Logistik Biner, Regresi Binomial Negatif, *average marginal effects*, dan uji sensitivitas ambang *high-engagement*.
+Kesenjangan pada banyak studi deskriptif sebelumnya adalah ketergantungan pada rata-rata aritmetika dan uji parametrik yang bias terhadap *outlier*, tidak dilaporkannya ukuran efek (*effect size*) seperti Cramér's V dan ε², serta absennya kontrol variabel format konten (panjang teks dan keberadaan gambar) dalam model multivariat. Selain itu, definisi “viral” sering kali arbitrer dan tidak diuji ketahanannya terhadap ambang alternatif. Penelitian ini menjawab celah tersebut melalui integrasi ANOVA yang dibandingkan dengan Kruskal–Wallis, korelasi Pearson/Spearman, regresi linear sederhana dan berganda, Regresi Logistik Biner, Regresi Binomial Negatif, *average marginal effects*, dan uji sensitivitas ambang *high-engagement*.
 
 ### 2.4 Sintesis dan Posisi Penelitian
 
-Dari tinjauan di atas, dapat dirumuskan kerangka konseptual sebagai berikut. Pertama, distribusi interaksi media sosial tidak normal dan sangat terkonsentrasi; karena itu H1a diuji dengan Shapiro–Wilk, Kolmogorov–Smirnov, skewness, kurtosis, proporsi *outlier* IQR, pangsa 20% teratas, dan Gini. Kedua, topik dan sentimen tidak independen: wacana *doom spending* memuat lebih banyak keluhan dan kecemasan, sedangkan *frugal living* memuat lebih banyak capaian dan tips; karena itu H1b diuji dengan Chi-Square dan adjusted residuals. Ketiga, topik yang menawarkan nilai guna praktis dan memicu pengalaman partisipatif diperkirakan menghasilkan diskusi lebih dalam; karena itu H1c diuji dengan Kruskal–Wallis dan Dunn's *test*. Keempat, format konten—terutama media visual dan panjang narasi—diperkirakan lebih menentukan peluang *high-engagement* daripada valensi sentimen; karena itu H1d diuji dengan regresi logistik multivariat dan model cacah sebagai pembanding.
+Dari tinjauan di atas, dapat dirumuskan kerangka konseptual sebagai berikut. Pertama, distribusi interaksi media sosial tidak normal dan sangat terkonsentrasi; karena itu H1a diuji dengan Shapiro–Wilk, Kolmogorov–Smirnov, skewness, kurtosis, proporsi *outlier* IQR, pangsa 20% teratas, dan Gini. Kedua, topik dan sentimen tidak independen: wacana *doom spending* memuat lebih banyak keluhan dan kecemasan, sedangkan *frugal living* memuat lebih banyak capaian dan tips; karena itu H1b diuji dengan Chi-Square dan adjusted residuals. Ketiga, topik yang menawarkan nilai guna praktis dan memicu pengalaman partisipatif diperkirakan menghasilkan diskusi lebih dalam; karena itu H1c diuji dengan Kruskal–Wallis dan Dunn's *test*. Keempat, rata-rata *log engagement* diperkirakan berbeda antar-kuadran; karena itu H1d diuji dengan ANOVA dan dibandingkan dengan Kruskal–Wallis. Kelima, panjang teks diperkirakan berkorelasi positif dengan *log engagement* (H1e), dan secara bersama topik, sentimen, panjang teks, serta media diperkirakan menjelaskan *log engagement* (H1f) melalui regresi linear berganda. Keenam, format konten—terutama media visual dan panjang narasi—diperkirakan lebih menentukan peluang *high-engagement* daripada valensi sentimen; karena itu H1g diuji dengan regresi logistik multivariat dan model cacah sebagai pembanding.
 
 Posisi penelitian ini adalah menjembatani literatur ekonomi perilaku, psikologi media sosial, dan statistika terapan. Studi ini tidak mengklaim kausalitas; kontribusinya adalah menyediakan deskripsi empiris yang teliti, ukuran efek yang eksplisit, serta uji ketahanan yang transparan untuk satu konteks platform dan satu periode pengamatan.
 
@@ -96,9 +99,11 @@ Posisi penelitian ini adalah menjembatani literatur ekonomi perilaku, psikologi 
 
 ### 3.1 Desain Penelitian dan Sumber Data
 
-Penelitian ini menerapkan desain kuantitatif observasional berbasis data jejak digital (*digital trace data*) dari platform Threads. Data mentah dihimpun melalui *web scraping* pada dua korpus JSON: `doom spending.json` (wacana jeratan SPayLater/SPinjam, perdebatan PayLater darurat vs. riba, serta keluhan konten *healing* mewah) dan `frugal living.json` (wacana strategi menabung, rincian *budgeting* bulanan, diet hemat, serta kritik *frugal* ekstrem). Pengambilan data dilakukan pada 21 November 2026; setiap berkas memuat metadata unggahan, teks, jumlah likes, replies, reposts, shares, dan daftar media.
+Penelitian ini menerapkan desain kuantitatif observasional berbasis data jejak digital (*digital trace data*) dari platform Threads. Data merupakan data primer yang dikumpulkan sendiri oleh kelompok melalui *scraping* halaman publik Threads pada 21 November 2026. Populasi penelitian adalah unggahan publik berbahasa Indonesia yang membahas gaya hidup keuangan, dengan dua klaster kata kunci: (1) *doom spending*—SPayLater, SPinjam, *galbay*, PayLater, riba, dan *healing*; serta (2) *frugal living*—nabung, *budgeting*, hemat, *frugal*, dan diet hemat. Sampel diambil secara purposif (*purposive sampling*) berdasarkan relevansi kata kunci, bukan sampel acak; unit analisis adalah satu unggahan (utas induk atau balasan publik). Instrumen pengumpulan data berupa skrip *scraping* Python yang mengekspor JSON dengan field `id`, `timestamp`, `text`, `likes`, `replies`, `reposts`, `shares`, `media`, dan `url`. Skrip asli diarsipkan bersama berkas kerja kelompok, sedangkan data mentah tersedia di `data/raw/` setelah dianonimkan. Jumlah sampel bersih 3.171 unggahan, jauh melebihi syarat minimal 100 baris.
 
-Proses pembersihan data mencakup penghapusan duplikat ID unggahan serta penyaringan unggahan kosong atau *noise* ekstrem (`word_count < 2`, seperti tanda baca tunggal “.” atau “P”). Dari 3.271 unggahan mentah (Doom Spending 2.115; Frugal Living 1.156), tidak ditemukan duplikat ID, tetapi 100 unggahan (3,06%) memiliki teks kurang dari dua kata—termasuk 30 unggahan kosong—sehingga dikeluarkan. Sampel bersih akhirnya berjumlah 3.171 unggahan (96,94% dari data mentah), terdiri atas 2.065 unggahan Doom Spending (65,12%) dan 1.106 unggahan Frugal Living (34,88%). Rincian pembersihan dan sebaran variabel dilaporkan pada `outputs/stats_results.json` dan `outputs/run_manifest.json`.
+Proses pembersihan data mencakup penghapusan duplikat ID unggahan serta penyaringan unggahan kosong atau *noise* ekstrem (`word_count < 2`, seperti tanda baca tunggal “.” atau “P”). Dari 3.271 unggahan mentah (Doom Spending 2.115; Frugal Living 1.156), tidak ditemukan duplikat ID, tetapi 100 unggahan (3,06%) memiliki teks kurang dari dua kata—termasuk 30 unggahan kosong—sehingga dikeluarkan. Tidak ditemukan *missing values* pada field teks dan metrik engagement; nilai kosong pada metrik hitungan diperlakukan sebagai nol. Sampel bersih akhirnya berjumlah 3.171 unggahan (96,94% dari data mentah), terdiri atas 2.065 unggahan Doom Spending (65,12%) dan 1.106 unggahan Frugal Living (34,88%).
+
+*Outlier* dideteksi menggunakan batas IQR: 15,61% pada likes, 4,23% pada replies, dan 11,67% pada total engagement. *Outlier* tidak dihapus karena merepresentasikan unggahan viral yang justru menjadi objek penelitian; sebagai gantinya digunakan uji non-parametrik, transformasi `log1p`, dan *standard error* robust HC3 pada model linear. Variabel kategorikal dikodekan sebagai *dummy*: `is_doom` (1 = Doom Spending, 0 = Frugal Living), `sent_Positif` dan `sent_Negatif` (referensi: Netral), serta `has_media` (1 = ada media, 0 = tidak ada). Statistik deskriptif disajikan pada Tabel 1 dan Tabel 8; visualisasi distribusi, boxplot, scatter plot, dan bar chart disajikan pada Gambar 1, Gambar 2, dan Gambar 5. Rincian pembersihan dan sebaran variabel juga dilaporkan pada `outputs/stats_results.json` dan `outputs/run_manifest.json`.
 
 ### 3.2 Klasifikasi Sentimen dan Protokol Uji Reliabilitas (Inter-Rater Reliability)
 
@@ -118,11 +123,13 @@ dengan pₒ adalah proporsi kesepakatan teramati dan pₑ adalah proporsi kesepa
 
 **Variabel Independen.** X₁ (`is_doom`) adalah kategori topik (1 = Doom Spending, 0 = Frugal Living). X₂,Pos dan X₂,Neg adalah variabel *dummy* polaritas sentimen dengan Netral sebagai kategori referensi. X₃ (`word_count`) adalah panjang teks dalam satuan jumlah kata. X₄ (`has_media`) adalah keberadaan lampiran media gambar/video (1 = Ada, 0 = Tidak ada).
 
+**Skala pengukuran variabel.** Topik dan polaritas sentimen berskala nominal; `has_media` dan `Y` berskala nominal biner; `likes`, `replies`, `reposts`, `shares`, `total_engagement`, dan `word_count` berskala rasio; `log_engagement` = ln(1 + total_engagement) berskala interval dan digunakan sebagai variabel dependen pada ANOVA serta regresi linear. Skala nominal pada topik/sentimen diubah menjadi *dummy* 0/1 untuk regresi; skala rasio dipertahankan untuk statistik deskriptif dan dikonversi ke logaritma hanya pada model linear.
+
 Sebagai gambaran komposisi format, media hanya menyertai 9,84% unggahan, tetapi jauh lebih umum pada klaster Doom Spending (13,27%) daripada Frugal Living (3,44%). Rata-rata panjang teks adalah 21,11 kata (median 14; maksimum 97), dengan Doom Spending lebih panjang (22,95 kata) daripada Frugal Living (17,68 kata). Perbedaan format ini penting dikontrol karena dapat menjelaskan sebagian perbedaan keterlibatan antar-topik.
 
 ### 3.4 Alur Analisis Statistika Bertingkat
 
-Pengolahan data dilakukan dengan Python 3.12 (`scipy`, `statsmodels`, `scikit-learn`, `pandas`, `numpy`) pada α = 0,05 melalui lima tahap. Pemilihan uji mengikuti rekomendasi literatur: Shapiro–Wilk (Shapiro & Wilk, 1965) untuk normalitas, Cramér's V (Cramér, 1946) untuk ukuran efek tabel kontingensi, Kruskal–Wallis (Kruskal & Wallis, 1952) dan Dunn's *post-hoc* (Dunn, 1964) untuk perbandingan peringkat, serta Hosmer–Lemeshow dan Nagelkerke R² (Hosmer et al., 2013; Nagelkerke, 1991) untuk kelayakan model logistik.
+Pengolahan data dilakukan dengan Python 3.12 (`scipy`, `statsmodels`, `scikit-learn`, `pandas`, `numpy`) pada α = 0,05 melalui lima tahap utama dan satu blok analisis pelengkap. Pemilihan uji mengikuti rekomendasi literatur: Shapiro–Wilk (Shapiro & Wilk, 1965) untuk normalitas, Cramér's V (Cramér, 1946) untuk ukuran efek tabel kontingensi, Kruskal–Wallis (Kruskal & Wallis, 1952) dan Dunn's *post-hoc* (Dunn, 1964) untuk perbandingan peringkat, serta Hosmer–Lemeshow dan Nagelkerke R² (Hosmer et al., 2013; Nagelkerke, 1991) untuk kelayakan model logistik.
 
 **Tahap 1 (Reliabilitas).** Persiapan sampel stratifikasi 20% (n = 634) dan perhitungan Cohen's κ setelah anotasi manual selesai. Tahap ini berfungsi sebagai kontrol kualitas pelabelan; hasil inferensial utama tidak menunggu κ final, tetapi status validasi dilaporkan secara transparan.
 
@@ -145,6 +152,16 @@ $$ε² = (H − k + 1) / (N − k)$$
 $$ln[P(Y = 1) / (1 − P(Y = 1))] = β₀ + β₁X₁ + β₂X₂,Pos + β₃X₂,Neg + β₄X₃ + β₅X₄$$
 
 Model dievaluasi menggunakan VIF, *Odds Ratio* (Exp(B)) beserta 95% CI, Omnibus LR Test, uji kelayakan Hosmer–Lemeshow, Nagelkerke Pseudo-R², ROC-AUC, dan Brier score. Untuk memudahkan interpretasi, dihitung *average marginal effects* (AME) dalam poin persentase. Ketahanan hasil diuji dengan Regresi Binomial Negatif atas data cacah `total_engagement` (dispersi tetap α = 1,0; Hilbe, 2011; Cameron & Trivedi, 2013) dan *zero-inflated negative binomial* (ZINB) dengan dispersi diestimasi sebagai pembanding yang lebih fleksibel (Lambert, 1992). Terakhir, dilakukan uji sensitivitas definisi Y: E > Q3 (utama), E ≥ Q3, E ≥ P90, serta 20% dan 25% teratas dengan pemecahan *tie* acak.
+
+**Analisis Pelengkap (ANOVA, Korelasi, dan Regresi Linear).** Untuk menjawab H1d–H1f, dilakukan analisis parametrik dan pembandingnya. Pertama, ANOVA one-way pada `log_engagement` antar empat kuadran, dilengkapi uji Levene (Levene, 1960) untuk homogenitas varians, Shapiro–Wilk per kelompok, *effect size* η² (Cohen, 1988), dan *post-hoc* Tukey HSD (Tukey, 1949). Karena asumsi normalitas dan homogenitas kemungkinan dilanggar, ANOVA dibandingkan langsung dengan Kruskal–Wallis pada outcome yang sama; uji Welch (Welch, 1951) juga dilaporkan sebagai alternatif parametrik yang tidak mengasumsikan varians sama. Keputusan inferensial mengikuti uji yang asumsinya paling sesuai. Kedua, korelasi Pearson dan Spearman dihitung antara `word_count` dan `log_engagement`, serta beberapa pasangan metrik lain sebagai pemeriksaan pendahuluan.
+
+Ketiga, regresi linear sederhana dan berganda diestimasi dengan OLS:
+
+$$log(Eᵢ + 1) = α + β · word_countᵢ + εᵢ$$
+
+$$log(Eᵢ + 1) = β₀ + β₁X₁ + β₂X₂,Pos + β₃X₂,Neg + β₄X₃ + β₅X₄ + εᵢ$$
+
+Uji asumsi mencakup normalitas residual (Shapiro–Wilk dan Q–Q plot), homoskedastisitas (Breusch–Pagan; Breusch & Pagan, 1979), independensi residual (Durbin–Watson; Durbin & Watson, 1950), multikolinearitas (VIF), dan linearitas (scatter plot + LOWESS/residual versus fitted). Karena residual tidak normal dan heteroskedastik, *standard error* robust HC3 digunakan; koefisien pada skala log diinterpretasikan sebagai perubahan persentase geometric mean melalui 100 × (exp(β) − 1). Model sederhana dan berganda dibandingkan menggunakan R², adjusted R², uji F, AIC, BIC, dan RMSE.
 
 ### 3.5 Perangkat Lunak dan Reproduksibilitas
 
@@ -249,7 +266,7 @@ Pengujian asumsi multikolinearitas menghasilkan nilai VIF antara 1,0256 hingga 1
 
 *Catatan. β = koefisien log-odds; OR = exp(β); CI = confidence interval. X₁ = Doom Spending (1) vs. Frugal Living (0); X₂,Pos/X₂,Neg = dummy sentimen dengan Netral sebagai referensi; X₃ = jumlah kata; X₄ = keberadaan media. VIF dihitung dari matriks prediktor tanpa konstanta. Nagelkerke R² = 0,1069; AUC = 0,6775.*
 
-Interpretasi substansi *odds ratio* mendukung sebagian H1d. Keberadaan media (X₄) merupakan prediktor terkuat: unggahan yang menyertakan gambar atau video memiliki *odds* 3,96 kali lipat lebih tinggi (95% CI: 3,03–5,18) untuk mencapai kuartil interaksi teratas dibandingkan unggahan teks polos. Kategori topik (X₁) berpengaruh negatif bagi Doom Spending: mengontrol panjang teks, media, dan sentimen, unggahan Doom Spending memiliki *odds* 57,68% lebih rendah (OR = 0,4232) dibanding Frugal Living—ekuivalen dengan *odds* unggahan Frugal Living sebesar 2,36 kali lipat lebih tinggi. Panjang teks (X₃) berpengaruh positif konsisten: setiap penambahan satu kata meningkatkan *odds* sebesar 2,32% (OR = 1,0232); secara kumulatif, unggahan yang lebih panjang 30 kata memiliki *odds* sekitar 1,99 kali lipat (e^(30 × 0,0230)) dibandingkan unggahan singkat.
+Interpretasi substansi *odds ratio* mendukung sebagian H1g. Keberadaan media (X₄) merupakan prediktor terkuat: unggahan yang menyertakan gambar atau video memiliki *odds* 3,96 kali lipat lebih tinggi (95% CI: 3,03–5,18) untuk mencapai kuartil interaksi teratas dibandingkan unggahan teks polos. Kategori topik (X₁) berpengaruh negatif bagi Doom Spending: mengontrol panjang teks, media, dan sentimen, unggahan Doom Spending memiliki *odds* 57,68% lebih rendah (OR = 0,4232) dibanding Frugal Living—ekuivalen dengan *odds* unggahan Frugal Living sebesar 2,36 kali lipat lebih tinggi. Panjang teks (X₃) berpengaruh positif konsisten: setiap penambahan satu kata meningkatkan *odds* sebesar 2,32% (OR = 1,0232); secara kumulatif, unggahan yang lebih panjang 30 kata memiliki *odds* sekitar 1,99 kali lipat (e^(30 × 0,0230)) dibandingkan unggahan singkat.
 
 Polaritas sentimen (X₂) tidak signifikan secara parsial: baik sentimen Positif (p = 0,2837) maupun Negatif (p = 0,4637) memiliki rentang 95% CI yang melintasi angka 1,0. Ini menandakan valensi sentimen tidak lagi membedakan peluang masuk kuartil atas setelah topik, panjang teks, dan keberadaan media dikontrol.
 
@@ -286,7 +303,93 @@ Untuk memudahkan pembacaan besaran efek pada skala probabilitas, Tabel 7 menyaji
 
 *Catatan. Efek marginal rata-rata (AME) dihitung pada seluruh observasi. pp = poin persentase. Definisi prediktor mengikuti Tabel 5. Interval kepercayaan 95%.*
 
-### 4.6 Uji Sensitivitas Definisi High-Engagement
+### 4.6 Analisis Pelengkap: ANOVA, Korelasi, dan Regresi Linear
+
+**4.6.1 ANOVA one-way versus Kruskal–Wallis.** Tabel 8 merangkum rata-rata `log_engagement` per kuadran. Kuadran Frugal–Positif (mean log = 1,158) dan Frugal–Negatif (1,233) berada di atas Doom–Positif (0,695) dan Doom–Negatif (0,774). ANOVA one-way menghasilkan F(3, 1.101) = 9,226; p = 4,98 × 10⁻⁶; η² = 0,0245, sehingga H1d diterima secara parametrik. Namun, Shapiro–Wilk per kelompok menolak normalitas (p < 0,001) dan Levene menolak homogenitas varians (p = 0,0068); Welch ANOVA tetap signifikan (F = 8,002; p < 0,001), dan Kruskal–Wallis pada outcome yang sama juga signifikan (H(3) = 39,174; p < 0,001). Karena asumsi ANOVA tidak terpenuhi, Kruskal–Wallis dan Dunn's *test* (Tabel 4) dijadikan inferensi utama; ANOVA dan Tukey HSD dilaporkan sebagai pembanding eksploratif.
+
+**Tabel 8. Statistik deskriptif log(1 + total engagement) per kuadran**
+
+| Kuadran | n | Mean log | SD log | Median raw | Mean raw | IQR raw | Shapiro–Wilk p |
+|---|---|---|---|---|---|---|---|
+| Frugal–Positif | 291 | 1,158 | 1,530 | 1,00 | 333,40 | 3,00 | <0,001 |
+| Frugal–Negatif | 100 | 1,233 | 1,894 | 1,00 | 284,43 | 4,23 | <0,001 |
+| Doom–Positif | 389 | 0,695 | 1,127 | 0,00 | 13,21 | 1,00 | <0,001 |
+| Doom–Negatif | 325 | 0,774 | 1,284 | 0,00 | 17,39 | 2,00 | <0,001 |
+
+*Catatan. Mean log dan SD log dihitung pada skala logaritma natural; median/mean/IQR raw dikembalikan ke skala asli dengan expm1. Shapiro–Wilk per kelompok menguji normalitas dalam kelompok.*
+
+**Tabel 9. ANOVA one-way log(1 + total engagement) antar empat kuadran**
+
+| Sumber variasi | SS | df | MS | F | p | η² |
+|---|---|---|---|---|---|---|
+| Antar kelompok | 51,81 | 3 | 17,269 | 9,226 | 4,98 × 10⁻⁶ | 0,0245 |
+| Dalam kelompok | 2.060,93 | 1.101 | 1,872 | — | — | — |
+| Total | 2.112,74 | 1.104 | — | — | — | — |
+
+*Catatan. Levene (median) = 4,080; p = 0,0068. Welch ANOVA F = 8,002; p < 0,001. Kruskal–Wallis H = 39,174; p < 0,001. η² = 0,0245.*
+
+**Tabel 10. Post-hoc Tukey HSD untuk ANOVA log engagement**
+
+| Pasangan kuadran | Selisih mean log | 95% CI | p adj | Signifikan |
+|---|---|---|---|---|
+| Doom–Negatif vs. Doom–Positif | -0,0794 | [-0,3439; 0,1852] | 0,8670 | Tidak |
+| Doom–Negatif vs. Frugal–Negatif | 0,4592 | [0,0567; 0,8618] | 0,0179 | Ya |
+| Doom–Negatif vs. Frugal–Positif | 0,3834 | [0,0993; 0,6675] | 0,0030 | Ya |
+| Doom–Positif vs. Frugal–Negatif | 0,5386 | [0,1439; 0,9333] | 0,0026 | Ya |
+| Doom–Positif vs. Frugal–Positif | 0,4628 | [0,1899; 0,7356] | 1,00 × 10⁻⁴ | Ya |
+| Frugal–Negatif vs. Frugal–Positif | -0,0758 | [-0,4839; 0,3322] | 0,9639 | Tidak |
+
+*Catatan. Selisih mean log positif berarti kuadran pertama memiliki rata-rata log engagement lebih tinggi. p adj = p-value terkoreksi Tukey HSD. Jika asumsi ANOVA dilanggar, hasil Tukey dibaca sebagai eksploratif dan Kruskal–Wallis/Dunn menjadi inferensi utama.*
+
+Pola Tukey HSD konsisten dengan Dunn's *test*: semua perbandingan lintas topik signifikan, sedangkan perbandingan antar-sentimen dalam topik yang sama tidak signifikan (Doom–Positif vs. Doom–Negatif, p adj = 0,8670; Frugal–Positif vs. Frugal–Negatif, p adj = 0,9639). Dengan demikian, topik lebih menentukan rata-rata *log engagement* daripada valensi sentimen. Gambar 5 merangkum histogram, scatter plot, boxplot, dan rata-rata per kuadran.
+
+![Gambar 5. Visualisasi pendukung analisis linear. Panel A: histogram log(1 + total engagement); panel B: scatter panjang teks versus log engagement dengan garis OLS dan LOWESS; panel C: boxplot log engagement per kuadran; panel D: rata-rata log engagement dengan 95% CI.](figures/figure_5_linear_descriptives.png)
+
+**4.6.2 Korelasi Pearson dan Spearman.** Tabel 11 menunjukkan korelasi panjang teks dengan `log_engagement` sebesar r = 0,1603 (p = 1,06 × 10⁻¹⁹) dan ρ = 0,1843 (p = 1,25 × 10⁻²⁵), sehingga H1e diterima. Sebaliknya, korelasi Pearson antara panjang teks dan `total_engagement` mentah hanya r = 0,0188 (p = 0,2895), meskipun Spearman tetap signifikan (ρ = 0,1843); pola ini menunjukkan bahwa *outlier* ekstrem pada skala mentah menutupi hubungan monoton yang terlihat setelah transformasi log. Korelasi antar-komponen engagement juga tinggi (likes–replies r = 0,6837; total engagement–replies r = 0,7462), sehingga komponen tersebut tidak dimasukkan bersama sebagai prediktor dalam satu model regresi untuk menghindari multikolinearitas.
+
+**Tabel 11. Korelasi Pearson dan Spearman antar variabel utama**
+
+| Hubungan | n | Pearson r | p (Pearson) | Spearman ρ | p (Spearman) |
+|---|---|---|---|---|---|
+| Panjang teks ↔ log(1 + total engagement) | 3.171 | 0,1603 | 1,06 × 10⁻¹⁹ | 0,1843 | 1,25 × 10⁻²⁵ |
+| Panjang teks ↔ Total engagement | 3.171 | 0,0188 | 0,2895 | 0,1843 | 1,25 × 10⁻²⁵ |
+| Panjang teks ↔ Replies | 3.171 | 0,0154 | 0,3873 | 0,0436 | 0,0140 |
+| Likes ↔ Replies | 3.171 | 0,6837 | <0,001 | 0,4067 | 1,24 × 10⁻¹²⁶ |
+| Total engagement ↔ Replies | 3.171 | 0,7462 | <0,001 | 0,6931 | <0,001 |
+
+*Catatan. Pearson mengukur hubungan linear; Spearman mengukur hubungan monoton berbasis peringkat. p < 0,05 menandakan korelasi signifikan secara statistik. Spearman untuk panjang teks vs log engagement dan vs total engagement identik karena transformasi log bersifat monoton.*
+
+**4.6.3 Regresi linear sederhana dan berganda.** Model 1 (`log_engagement ~ word_count`) menghasilkan B = 0,0108 (SE = 0,0012; t = 9,143; p < 0,001), R² = 0,0257, adjusted R² = 0,0254, dan F(1, 3.169) = 83,597 (p = 1,06 × 10⁻¹⁹). Model 2 menambahkan topik, sentimen, dan media: R² = 0,0898; adjusted R² = 0,0883; F(5, 3.165) = 29,597 (p = 1,79 × 10⁻²⁹). Nilai ΔR² = 0,0641 menunjukkan bahwa topik, sentimen, dan media menambah daya jelas sebesar 6,41 poin persentase dibanding model panjang teks saja. VIF seluruh prediktor berada pada 1,0256–1,1839, jauh di bawah 5, sehingga multikolinearitas tidak menjadi masalah.
+
+**Tabel 12. Regresi linear sederhana dan berganda pada log(1 + total engagement)**
+
+| Variabel | Model 1 B (SE) | Model 1 p | Model 2 B (SE) | Model 2 p | Model 2 95% CI | VIF | Efek geometrik (%) |
+|---|---|---|---|---|---|---|---|
+| Konstanta | 0,6224 (0,0337) | <0,001 | 0,8113 (0,0455) | <0,001 | [0,7221; 0,9005] | — | — |
+| Topik: Doom Spending | — | — | -0,4461 (0,0549) | <0,001 | [-0,5537; -0,3386] | 1,0638 | -35,99 |
+| Sentimen positif | — | — | -0,1639 (0,0596) | 0,0060 | [-0,2808; -0,0471] | 1,1839 | -15,12 |
+| Sentimen negatif | — | — | -0,0256 (0,0723) | 0,7233 | [-0,1672; 0,1160] | 1,0824 | -2,53 |
+| Panjang teks (per kata) | 0,0108 (0,0012) | <0,001 | 0,0131 (0,0014) | <0,001 | [0,0102; 0,0159] | 1,1593 | 1,31 |
+| Keberadaan media | — | — | 0,9435 (0,1171) | <0,001 | [0,7141; 1,1730] | 1,0256 | 156,91 |
+
+*Catatan. Model 1 = regresi sederhana panjang teks; Model 2 = regresi berganda dengan topik, sentimen, panjang teks, dan media. SE Model 2 robust HC3. Efek geometrik = 100 × (exp(β) − 1), yaitu perubahan persentase pada geometric mean engagement.*
+
+**Tabel 13. Perbandingan model regresi linear sederhana dan berganda**
+
+| Model | Prediktor | R² | Adjusted R² | F | p (F) | AIC | BIC | RMSE | ΔR² |
+|---|---|---|---|---|---|---|---|---|---|
+| Model 1: word_count | 1 | 0,0257 | 0,0254 | 83,597 | 1,06 × 10⁻¹⁹ | 10.527,109 | 10.539,233 | 1,2717 | — |
+| Model 2: multivariat | 5 | 0,0898 | 0,0883 | 29,597 | 1,79 × 10⁻²⁹ | 10.319,424 | 10.355,795 | 1,2292 | 0,0641 |
+
+*Catatan. ΔR² = kenaikan R² dari Model 1 ke Model 2. AIC/BIC lebih rendah menunjukkan model yang lebih efisien; RMSE lebih rendah menunjukkan kesalahan prediksi lebih kecil.*
+
+Interpretasi koefisien Model 2: setelah variabel lain dikontrol, unggahan Doom Spending memiliki geometric mean engagement 35,99% lebih rendah daripada Frugal Living (β = -0,4461; p < 0,001); setiap tambahan satu kata meningkatkan geometric mean sebesar 1,31% (β = 0,0131; p < 0,001); dan keberadaan media meningkatkan geometric mean sebesar 156,91% (β = 0,9435; p < 0,001). Sentimen positif menurunkan geometric mean sebesar 15,12% (β = -0,1639; p = 0,0060), sedangkan sentimen negatif tidak signifikan (β = -0,0256; p = 0,7233). H1f diterima secara simultan, tetapi arah efek sentimen positif berbeda dari model logistik dan perlu dibaca sebagai asosiasi bersyarat, bukan efek kausal.
+
+Uji asumsi residual Model 2 menunjukkan Shapiro–Wilk p < 0,001, Breusch–Pagan p < 0,001, dan Durbin–Watson = 1,264, sehingga residual tidak normal, heteroskedastik, dan menunjukkan autokorelasi positif. Oleh karena itu, *standard error* HC3 digunakan dan interpretasi difokuskan pada arah serta besaran efek, bukan pada presisi prediksi individual. Gambar 6 menampilkan residual versus fitted, Q–Q plot, scale–location, dan distribusi residual. Model 2 lebih baik daripada Model 1 berdasarkan AIC, BIC, RMSE, dan adjusted R², tetapi R² = 8,98% menunjukkan bahwa sebagian besar variasi engagement dijelaskan faktor lain di luar model.
+
+![Gambar 6. Diagnostik residual regresi linear berganda. Panel A: residual versus fitted; panel B: Q–Q plot; panel C: scale–location; panel D: distribusi residual dengan kurva normal.](figures/figure_6_linear_diagnostics.png)
+
+### 4.7 Uji Sensitivitas Definisi High-Engagement
 
 Karena distribusi `total_engagement` sangat bertumpuk pada nilai rendah, ambang “kuartil atas” tidak menghasilkan kelas positif tepat 25%. Definisi utama E > Q3 menghasilkan 18,51% kelas positif; definisi E ≥ Q3 menghasilkan 29,58%; E ≥ P90 menghasilkan 10,38%; dan pemilihan 20% atau 25% teratas dengan pemecahan *tie* acak menghasilkan proporsi sesuai definisi (Tabel B1, Lampiran B). Di seluruh definisi, arah efek topik Doom Spending tetap negatif dan signifikan: OR = 0,423 (utama), 0,724 (E ≥ Q3), 0,296 (E ≥ P90), 0,477 (20% teratas), dan 0,611 (25% teratas). Efek media dan panjang teks juga konsisten positif. Besaran OR topik memang berubah menurut ambang—semakin ketat ambang, semakin besar perbedaan antara Frugal Living dan Doom Spending—tetapi arah dan signifikansinya tidak berubah. Sebaliknya, efek sentimen tidak stabil: pada model logit utama tidak signifikan, pada Binomial Negatif dengan dispersi tetap negatif signifikan, dan pada ZINB dengan dispersi diestimasi kembali tidak signifikan. Kesimpulan yang paling defensible adalah bahwa topik dan format konten robust, sedangkan valensi sentimen tidak.
 
@@ -300,13 +403,17 @@ Hasil analisis empiris terhadap 3.171 unggahan mengungkapkan temuan yang sebagia
 
 **Kontras Polaritas Sentimen vs. Daya Picu Diskusi (Topic Dominance).** Sesuai dugaan awal (Tahap 3), wacana Doom Spending memang jauh lebih sarat sentimen negatif (z = +5,276) karena memuat kecemasan gagal bayar (*galbay*), teror penagih utang, perdebatan keharaman riba, hingga hujan kritik “iri dengki” pada utas curhat *healing*. Namun secara mengejutkan (Tahap 4 dan 5), topik Frugal Living justru mengungguli Doom Spending baik dalam intensitas diskusi (*replies*) maupun peluang mencapai kuartil interaksi teratas (OR = 2,36 dibanding Doom). Penjelasannya terletak pada nilai kegunaan praktis (*practical utility*) dan keterlibatan identitas partisipatif: unggahan *frugal living* seperti rincian pos anggaran bulanan (*budgeting*), strategi makan hemat, atau batas etis “hemat vs. pelit” mengundang warganet untuk ikut membagikan rincian gaji, membandingkan biaya hidup antar-kota, serta bertukar tips finansial secara dua arah. Sebaliknya, pada *doom spending*, banyak balasan bersifat satu arah (umpatan singkat atau penghakiman moral) yang jarang dibalas balik oleh pengguna lain. Dengan demikian, topik yang menyediakan “ruang partisipasi” lebih efektif membangun percakapan daripada topik yang hanya menyediakan “ruang keluhan”.
 
-**Dominasi Format Konten: Bukti Visual (OR = 3,96) dan Kedalaman Narasi.** Keberadaan media visual menjadi determinan paling dominan pada kedua model regresi (OR = 3,96 di Logit; IRR = 6,51 di Binomial Negatif; IRR = 6,52 di ZINB). Dalam topik keuangan personal yang rentan dituduh “halu” atau rekayasa, lampiran gambar (tangkapan layar saldo rekening, tabel Excel pengeluaran, foto porsi makanan hemat, atau bukti tagihan PayLater) berfungsi sebagai bukti verifikasi sosial (*social proof*) yang langsung meningkatkan kredibilitas sekaligus daya henti gulir (*scroll-stopping power*). Demikian pula, panjang teks berkorelasi positif karena unggahan yang menyertakan konteks kronologis (besaran gaji, status tanggungan, kota domisili, dan alasan finansial) memberi banyak celah argumen bagi audiens untuk merespons. Temuan ini konsisten dengan gagasan bahwa konten yang menggabungkan *high-arousal* dan *practical utility* lebih mudah menyebar (Berger & Milkman, 2012), tetapi menambahkan nuansa bahwa pada Threads efek visual dan elaborasi narasi lebih kuat daripada valensi emosi.
+**Dominasi Format Konten: Bukti Visual (OR = 3,96) dan Kedalaman Narasi.** Keberadaan media visual menjadi determinan paling dominan pada semua model regresi (OR = 3,96 di Logit; IRR = 6,51 di Binomial Negatif; IRR = 6,52 di ZINB; β = 0,944 atau +156,91% geometric mean di regresi linear berganda). Dalam topik keuangan personal yang rentan dituduh “halu” atau rekayasa, lampiran gambar (tangkapan layar saldo rekening, tabel Excel pengeluaran, foto porsi makanan hemat, atau bukti tagihan PayLater) berfungsi sebagai bukti verifikasi sosial (*social proof*) yang langsung meningkatkan kredibilitas sekaligus daya henti gulir (*scroll-stopping power*). Demikian pula, panjang teks berkorelasi positif karena unggahan yang menyertakan konteks kronologis (besaran gaji, status tanggungan, kota domisili, dan alasan finansial) memberi banyak celah argumen bagi audiens untuk merespons. Temuan ini konsisten dengan gagasan bahwa konten yang menggabungkan *high-arousal* dan *practical utility* lebih mudah menyebar (Berger & Milkman, 2012), tetapi menambahkan nuansa bahwa pada Threads efek visual dan elaborasi narasi lebih kuat daripada valensi emosi.
 
 **Menghilangnya Efek Parsial Sentimen.** Ketidaksignifikanan variabel sentimen pada Regresi Logistik (p > 0,28) menunjukkan bahwa di Threads, polaritas emosi semata tidak cukup membuat unggahan mencuat. Emosi hanya berdampak ketika dibungkus dalam topik yang resonan secara praktis (*frugal*/*budgeting*), didukung bukti visual, dan disampaikan dengan narasi yang cukup terperinci. Temuan ini tidak berarti emosi tidak penting; emosi tetap menjadi bahan bakar percakapan, tetapi bukan prediktor tunggal yang stabil setelah topik dan format dikontrol. Pada model cacah dengan dispersi tetap, sentimen negatif sempat tampak menurunkan interaksi, tetapi efek itu hilang ketika dispersi diestimasi. Ketidakstabilan ini menegaskan pentingnya uji ketahanan sebelum mengklaim efek sentimen.
+
+**Konsistensi Parametrik dan Non-Parametrik.** ANOVA one-way pada `log_engagement` menghasilkan F(3, 1.101) = 9,226 (p < 0,001; η² = 0,0245), dan Kruskal–Wallis pada outcome yang sama menghasilkan H(3) = 39,174 (p < 0,001). Kedua uji menempatkan kuadran Frugal Living di atas kuadran Doom Spending, dengan perbedaan antar-sentimen dalam topik yang sama tidak signifikan. Regresi linear berganda juga menunjukkan arah yang konsisten: topik Doom Spending menurunkan geometric mean engagement 35,99%, media meningkatkannya 156,91%, dan setiap kata menambah 1,31%, sedangkan sentimen negatif tidak signifikan. Konvergensi tiga pendekatan—ANOVA/Tukey, Kruskal–Wallis/Dunn, dan regresi linear—memperkuat kesimpulan bahwa topik dan format konten lebih menentukan engagement daripada valensi emosi. Namun, R² = 8,98% dan pelanggaran asumsi residual mengingatkan bahwa model ini hanya menjelaskan sebagian kecil variasi; faktor akun, algoritma, dan waktu tayang tetap menjadi penjelas yang belum terukur.
 
 ### 5.2 Perbandingan dengan Literatur Terdahulu
 
 Temuan mengenai kuatnya pengaruh *practical utility* pada unggahan *frugal living* menguatkan proposisi Berger dan Milkman (2012) bahwa konten bernilai guna praktis (*useful information*) memiliki daya sebar dan daya diskusi yang sangat tinggi, bahkan mampu melampaui konten keluhan emosional murni. Di sisi lain, ketimpangan Pareto 99/20 dan polarisasi respons pada utas saldo tabungan maupun liburan selaras dengan mekanisme *upward social comparison* (Festinger, 1954) serta fenomena *loss aversion* dalam ekonomi perilaku (Kahneman & Tversky, 1979). Paparan capaian tabungan orang lain dapat memicu aspirasi, tetapi juga rasa cemas dan defensif—reaksi yang tampak pada komentar-komentar yang menuduh *frugal* ekstrem sebagai pelit atau tidak realistis.
+
+Regresi linear berganda pada `log_engagement` memberikan pola yang sejalan: media dan panjang teks positif, topik Doom Spending negatif, dan sentimen negatif tidak signifikan. Konvergensi antara ANOVA/Kruskal–Wallis, regresi linear, dan regresi logistik mengurangi kemungkinan bahwa temuan hanya merupakan artefak dari satu spesifikasi model. Namun, R² yang modest dan residual yang tidak normal mengingatkan bahwa hubungan ini bersifat asosiatif dan tidak lengkap.
 
 Literatur *negativity bias* (Rozin & Royzman, 2001) akan memprediksi bahwa konten negatif lebih menonjol. Studi ini menemukan bahwa prediksi tersebut hanya berlaku pada tingkat asosiasi topik–sentimen: Doom Spending memang lebih negatif. Namun, ketika daya jangkau dan kedalaman diskusi diuji, topik Frugal Living justru unggul. Temuan ini tidak membantah *negativity bias*, tetapi menunjukkan bahwa *negativity* bukan satu-satunya mekanisme yang menentukan penyebaran. Pada platform yang mendorong percakapan, konten yang dapat digunakan dan diperdebatkan secara praktis dapat mengalahkan konten yang hanya membangkitkan emosi negatif. Dengan kata lain, valensi emosi adalah kondisi yang cukup untuk menarik perhatian awal, tetapi bukan kondisi yang cukup untuk mempertahankan percakapan.
 
@@ -314,19 +421,19 @@ Perbandingan dengan studi viralitas media sosial juga menunjukkan pentingnya kon
 
 ### 5.3 Implikasi Teoritis dan Praktis
 
-**Implikasi Teoritis.** Studi ini membuktikan pentingnya pengujian bertingkat multivariat pada analisis media sosial. Jika peneliti hanya berhenti pada Uji Chi-Square (Tahap 3), kesimpulan dapat terjebak pada narasi bahwa *doom spending* mendominasi emosi negatif; namun setelah dilakukan Kruskal–Wallis dan Regresi Logistik multivariat, tampak jelas bahwa struktur topik dan format visual jauh lebih menentukan interaksi dibanding polaritas sentimen. Studi ini juga menunjukkan nilai *effect size* dan *average marginal effects* dalam mencegah “signifikansi statistik tanpa makna praktis”: Cramér's V = 0,1163 dan ε² = 0,0474 signifikan, tetapi tergolong kecil, sehingga klaim tentang kekuatan hubungan harus proporsional.
+**Implikasi Teoritis.** Studi ini membuktikan pentingnya pengujian bertingkat multivariat pada analisis media sosial. Jika peneliti hanya berhenti pada Uji Chi-Square (Tahap 3), kesimpulan dapat terjebak pada narasi bahwa *doom spending* mendominasi emosi negatif; namun setelah dilakukan ANOVA versus Kruskal–Wallis, korelasi, regresi linear berganda, dan regresi logistik, tampak jelas bahwa struktur topik dan format visual jauh lebih menentukan interaksi dibanding polaritas sentimen. Studi ini juga menunjukkan nilai *effect size* dan *average marginal effects* dalam mencegah “signifikansi statistik tanpa makna praktis”: Cramér's V = 0,1163, η² = 0,0245, ε² = 0,0474, dan R² = 0,0898 signifikan, tetapi tergolong kecil, sehingga klaim tentang kekuatan hubungan harus proporsional.
 
 **Implikasi Praktis.** Edukator literasi keuangan, regulator (OJK), maupun kreator konten finansial dapat memaksimalkan jangkauan edukasi di Threads dengan (1) membingkai pesan pada *budgeting* realistis dan strategi ketahanan keuangan (*frugal living* yang sehat), (2) selalu menyertakan elemen visual konkret (infografis rincian anggaran/simulasi tabel), serta (3) menuliskan narasi kontekstual yang mengakui realitas *sandwich generation* dan biaya hidup lokal. Sebaliknya, strategi yang hanya mengeksploitasi kecemasan (*doom-baiting*) mungkin menghasilkan likes, tetapi tidak serta-merta membangun diskusi yang produktif. Bagi platform, temuan tentang konsentrasi atensi dapat menjadi dasar untuk mempertimbangkan mekanisme distribusi yang lebih merata, tanpa mengorbankan kualitas percakapan.
 
 ### 5.4 Keterbatasan Penelitian dan Arah Riset Mendatang
 
-Empat keterbatasan utama perlu dicatat secara transparan. **Pertama**, klasifikasi sentimen pada pengolahan komputasional awal ini masih berbasis leksikon yang menghasilkan proporsi kelas Netral tinggi (65,15%) sehingga berpotensi meredam sinyal sarkasme; validasi manual dua penilai (Cohen's Kappa) pada 20% sampel wajib diselesaikan untuk publikasi final. **Kedua**, penggabungan utas induk dan balasan menyebabkan *zero-inflation* tajam (Q3 = 2,00) dan membuat definisi *high-engagement* sensitif terhadap *tie*; uji sensitivitas telah dilakukan, tetapi definisi “viral” tetap merupakan konstruk analitis, bukan kategori objektif. **Ketiga**, nilai Nagelkerke R² = 10,69% menunjukkan masih ada hampir 90% variasi interaksi yang dipengaruhi faktor eksternal seperti jumlah pengikut (*followers*) akun, algoritma rekomendasi waktu nyata, dan jam unggah; data tersebut tidak tersedia dalam korpus ini. **Keempat**, desain observasional *cross-sectional* tidak memungkinkan klaim kausal: hubungan antara media dan engagement, misalnya, dapat dipengaruhi oleh seleksi konten atau kualitas akun.
+Lima keterbatasan utama perlu dicatat secara transparan. **Pertama**, klasifikasi sentimen pada pengolahan komputasional awal ini masih berbasis leksikon yang menghasilkan proporsi kelas Netral tinggi (65,15%) sehingga berpotensi meredam sinyal sarkasme; validasi manual dua penilai (Cohen's Kappa) pada 20% sampel wajib diselesaikan untuk publikasi final. **Kedua**, penggabungan utas induk dan balasan menyebabkan *zero-inflation* tajam (Q3 = 2,00) dan membuat definisi *high-engagement* sensitif terhadap *tie*; uji sensitivitas telah dilakukan, tetapi definisi “viral” tetap merupakan konstruk analitis, bukan kategori objektif. **Ketiga**, daya jelas model masih terbatas: Nagelkerke R² = 10,69% pada model logistik dan R² = 8,98% pada regresi linear berganda, sehingga sebagian besar variasi interaksi dipengaruhi faktor eksternal seperti jumlah pengikut (*followers*) akun, algoritma rekomendasi waktu nyata, dan jam unggah; data tersebut tidak tersedia dalam korpus ini. **Keempat**, desain observasional *cross-sectional* tidak memungkinkan klaim kausal: hubungan antara media dan engagement, misalnya, dapat dipengaruhi oleh seleksi konten atau kualitas akun. **Kelima**, residual regresi linear tidak normal, heteroskedastik (Breusch–Pagan p < 0,001), dan menunjukkan autokorelasi positif (Durbin–Watson = 1,264); *standard error* HC3 telah digunakan, tetapi prediksi individual dan klaim presisi tetap terbatas.
 
 Arah riset mendatang mencakup: (1) anotasi manual penuh dan perhitungan κ untuk memvalidasi label sentimen; (2) pengumpulan metadata pengikut, waktu tayang, dan eksposur algoritmik untuk model multilevel; (3) analisis longitudinal untuk melihat apakah wacana *doom spending* berubah setelah kenaikan suku bunga atau kebijakan PayLater; (4) penggunaan *text embeddings* atau model bahasa besar untuk menangkap sarkasme dan konteks; serta (5) estimasi ZINB dengan kovariat pada komponen inflasi nol dan model *hurdle* untuk memisahkan keputusan berpartisipasi dari intensitas partisipasi.
 
 ## 6. Kesimpulan (Conclusion)
 
-Berdasarkan analisis statistika bertingkat terhadap 3.171 unggahan Threads, penelitian ini menyimpulkan empat temuan pokok.
+Berdasarkan analisis statistika bertingkat terhadap 3.171 unggahan Threads, penelitian ini menyimpulkan lima temuan pokok.
 
 **Pertama, ketimpangan atensi ekstrem.** Distribusi interaksi di Threads melanggar normalitas secara tajam (W ≤ 0,0234, p < 0,001) dan mengikuti konsentrasi hiper-Pareto di mana 20% unggahan teratas menguasai 99,52% likes dan 99,31% total engagement (Gini > 0,98). Rata-rata aritmetika tidak memadai untuk menggambarkan data seperti ini; median, pangsa teratas, dan Gini harus dilaporkan bersama.
 
@@ -334,7 +441,9 @@ Berdasarkan analisis statistika bertingkat terhadap 3.171 unggahan Threads, pene
 
 **Ketiga, dominasi diskusi pada klaster Frugal Living.** Uji Kruskal–Wallis (H(3) = 55,16, p < 0,001, ε² = 0,0474) dan Dunn's *post-hoc test* membuktikan bahwa kuadran Frugal–Positif dan Frugal–Negatif memicu *replies* secara signifikan lebih tinggi dibandingkan kedua kuadran Doom Spending (pBonf ≤ 0,0109). Perbedaan sentimen dalam topik yang sama tidak signifikan (pBonf = 1,00), sehingga topik lebih menentukan kedalaman diskusi daripada valensi emosi.
 
-**Keempat, determinan utama high-engagement.** Model Regresi Logistik Biner yang terkalibrasi baik (Hosmer–Lemeshow p = 0,0972; Nagelkerke R² = 0,1069; AUC = 0,6775) menunjukkan bahwa keberadaan media visual (OR = 3,96), panjang narasi (OR = 1,023 per kata), dan topik Frugal Living (OR = 2,36 dibanding Doom Spending) merupakan pendorong utama keterlibatan tinggi, sementara polaritas sentimen tidak berpengaruh signifikan secara parsial. Uji sensitivitas menunjukkan arah efek topik, media, dan panjang teks konsisten di berbagai ambang, sedangkan efek sentimen tidak robust.
+**Keempat, konsistensi ANOVA dan regresi linear.** ANOVA one-way pada `log_engagement` (F(3, 1.101) = 9,226; p < 0,001; η² = 0,0245) dan Kruskal–Wallis pada outcome yang sama (H(3) = 39,174; p < 0,001) menghasilkan pola yang sama: kuadran Frugal Living lebih tinggi daripada kuadran Doom Spending, sedangkan perbedaan antar-sentimen dalam topik yang sama tidak signifikan. Regresi linear berganda (R² = 0,0898; adjusted R² = 0,0883; F(5, 3.165) = 29,597; p < 0,001) menunjukkan topik Doom Spending menurunkan geometric mean engagement 35,99%, media meningkatkannya 156,91%, dan setiap kata menambah 1,31%, sementara sentimen negatif tidak signifikan. Karena residual tidak normal dan heteroskedastik, kesimpulan ini bertumpu pada SE robust HC3 dan dibaca sebagai asosiasi, bukan prediksi individual.
+
+**Kelima, determinan utama high-engagement.** Model Regresi Logistik Biner yang terkalibrasi baik (Hosmer–Lemeshow p = 0,0972; Nagelkerke R² = 0,1069; AUC = 0,6775) menunjukkan bahwa keberadaan media visual (OR = 3,96), panjang narasi (OR = 1,023 per kata), dan topik Frugal Living (OR = 2,36 dibanding Doom Spending) merupakan pendorong utama keterlibatan tinggi, sementara polaritas sentimen tidak berpengaruh signifikan secara parsial. Uji sensitivitas menunjukkan arah efek topik, media, dan panjang teks konsisten di berbagai ambang, sedangkan efek sentimen tidak robust.
 
 Secara keseluruhan, temuan ini menegaskan bahwa format konten (visual dan kedalaman narasi) serta konstruksi topik pragmatis lebih menentukan daya jangkau wacana finansial di Threads dibandingkan valensi emosi semata. Implikasi praktisnya, kampanye literasi keuangan sebaiknya memprioritaskan konten *budgeting* yang konkret, visual yang memverifikasi klaim, dan narasi kontekstual yang mengakui realitas ekonomi pengguna. Keterbatasan utama—label sentimen baseline, ketiadaan metadata pengikut/algoritma, dan desain *cross-sectional*—menjadi agenda riset berikutnya sebelum temuan ini digeneralisasi ke platform atau periode lain.
 
@@ -342,13 +451,19 @@ Secara keseluruhan, temuan ini menegaskan bahwa format konten (visual dan kedala
 
 Berger, J., & Milkman, K. L. (2012). What makes online content viral? *Journal of Marketing Research, 49*(2), 192–205.
 
+Breusch, T. S., & Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. *Econometrica, 47*(5), 1287–1294.
+
 Cameron, A. C., & Trivedi, P. K. (2013). *Regression analysis of count data* (2nd ed.). Cambridge University Press.
 
 Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement, 20*(1), 37–46.
 
+Cohen, J. (1988). *Statistical power analysis for the behavioral sciences* (2nd ed.). Lawrence Erlbaum Associates.
+
 Cramér, H. (1946). *Mathematical methods of statistics*. Princeton University Press.
 
 Dunn, O. J. (1964). Multiple comparisons using rank sums. *Technometrics, 6*(3), 241–252.
+
+Durbin, J., & Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. *Biometrika, 37*(3/4), 409–428.
 
 Festinger, L. (1954). A theory of social comparison processes. *Human Relations, 7*(2), 117–140.
 
@@ -365,6 +480,8 @@ Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance a
 Lambert, D. (1992). Zero-inflated Poisson regression, with an application to defects in manufacturing. *Technometrics, 34*(1), 1–14.
 
 Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. *Biometrics, 33*(1), 159–174.
+
+Levene, H. (1960). Robust tests for equality of variances. In I. Olkin (Ed.), *Contributions to probability and statistics: Essays in honor of Harold Hotelling* (pp. 278–292). Stanford University Press.
 
 Lusardi, A., & Mitchell, O. S. (2014). The economic importance of financial literacy: Theory and evidence. *Journal of Economic Literature, 52*(1), 5–44.
 
@@ -388,7 +505,11 @@ Shapiro, S. S., & Wilk, M. B. (1965). An analysis of variance test for normality
 
 Simon, H. A. (1971). Designing organizations for an information-rich world. In M. Greenberger (Ed.), *Computers, communications, and the public interest* (pp. 37–72). Johns Hopkins Press.
 
+Tukey, J. W. (1949). Comparing individual means in the analysis of variance. *Biometrics, 5*(2), 99–114.
+
 Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., … Vázquez-Baeza, Y. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*, 261–272.
+
+Welch, B. L. (1951). On the comparison of several mean values: An alternative approach. *Biometrika, 38*(3/4), 330–336.
 
 ## Lampiran A. Leksikon Sentimen Baseline
 
@@ -475,18 +596,34 @@ pytest
 
 ### C.2 Placeholder Gambar
 
-Gambar 1–4 dihasilkan otomatis oleh pipeline dan tersedia di folder `figures/`. Gambar C1 di bawah ini sengaja disediakan sebagai **placeholder** untuk tangkapan layar contoh unggahan yang perlu dianonimkan sebelum publikasi. Ganti berkas `figures/figure_c1_example_posts.png` dengan tangkapan layar final; jangan menampilkan username, foto profil, atau tautan media.
+Gambar 1–6 dihasilkan otomatis oleh pipeline dan tersedia di folder `figures/`. Gambar C1 di bawah ini sengaja disediakan sebagai **placeholder** untuk tangkapan layar contoh unggahan yang perlu dianonimkan sebelum publikasi. Ganti berkas `figures/figure_c1_example_posts.png` dengan tangkapan layar final; jangan menampilkan username, foto profil, atau tautan media.
 
 ![Gambar C1. Placeholder contoh unggahan Threads per klaster. Ganti dengan tangkapan layar anonim sebelum publikasi.](figures/figure_c1_example_posts.png)
 
 ### C.3 Checklist Sebelum Submit
 
-- [ ] Isi nama, NIM, dosen, program studi, dan institusi pada bagian front matter `paper.md`.
+- [ ] Verifikasi nama, NIM, dosen, program studi, dan institusi pada bagian front matter `paper.md` (sudah diisi untuk Kelompok 4).
 - [ ] Selesaikan anotasi 20% sampel oleh dua penilai, hitung Cohen's κ, dan perbarui Bagian 3.2/4.1 serta Tabel terkait.
 - [ ] Ganti placeholder Gambar C1 dengan tangkapan layar anonim.
 - [ ] Periksa kembali konsistensi angka di abstrak, hasil, tabel, dan kesimpulan setelah perubahan data.
+- [ ] Pastikan abstrak berada pada 150–250 kata (versi ini 246 kata untuk abstrak Indonesia dan 249 kata untuk abstrak Inggris).
 - [ ] Jalankan `python run_pipeline.py --build-paper` untuk membangun ulang DOCX.
 - [ ] Jalankan `pytest` dan pastikan seluruh test lulus.
 - [ ] Periksa format DOCX di Word/LibreOffice: tabel tidak terpotong, gambar tidak melebihi margin, dan nomor halaman benar.
 - [ ] Perbarui `CITATION.cff`, `README.md`, dan URL repositori GitHub.
 - [ ] Jika data mentah dipublikasikan, pastikan tidak ada username/URL profil yang tersisa.
+- [ ] Siapkan berkas submission: jurnal PDF + DOCX, dataset mentah dan hasil preprocessing (CSV/XLSX), script scraping, file kerja analisis (Python), dan Tabel D1 kontribusi anggota.
+- [ ] Gunakan format nama berkas `UAS_Statistika_Kelompok4_AI-Aldo-Intelligence_Frugal-vs-Doom-Spending`.
+
+## Lampiran D. Kontribusi Anggota Kelompok
+
+**Tabel D1. Kontribusi anggota Kelompok 4 — "AI (Aldo Intelligence)" — Kelas 3TIMA**
+
+| Nama | NIM | Peran |
+|---|---|---|
+| Jonatan | 2532035 | Koordinator; perancangan penelitian; scraping dan pengumpulan data; analisis statistik; penulisan naskah |
+| Kevin Li | 2532042 | Pembersihan dan validasi data; penyusunan tabel; pengecekan hasil analisis |
+| Vincent Yongky | 2532039 | Kajian literatur; interpretasi hasil; penyuntingan bahasa dan format sitasi |
+| Aldo Kristian | 2532015 | Visualisasi data; dokumentasi reproducibility; pemeriksaan format jurnal dan lampiran |
+
+*Catatan. Pembagian peran bersifat draft dan dapat disesuaikan dengan kesepakatan kelompok sebelum submission. Tabel ini disertakan untuk memenuhi ketentuan tabel kontribusi anggota.*

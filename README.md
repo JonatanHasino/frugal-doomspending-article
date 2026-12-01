@@ -25,7 +25,9 @@ Repositori ini berisi data olahan, pipeline statistika, tabel, gambar, dan naska
 - **Asosiasi topik–sentimen** signifikan tetapi kecil: χ²(2) = 42,9256; p = 4,77 × 10⁻¹⁰; Cramér's V = 0,1163. Doom Spending lebih negatif (z = +5,276); Frugal Living lebih positif (z = +4,887).
 - **Kedua kuadran Frugal Living memicu diskusi lebih tinggi** daripada kuadran Doom Spending: H(3) = 55,1633; p = 6,34 × 10⁻¹²; ε² = 0,0474; pBonf ≤ 0,0109.
 - **Prediktor high-engagement**: media visual (OR = 3,9649), panjang teks (OR = 1,0232 per kata), dan topik Frugal Living (OR = 2,36 kali Doom Spending). Polaritas sentimen tidak signifikan secara parsial (p > 0,28).
-- Efek topik, media, dan panjang teks **robust** di berbagai definisi ambang; efek sentimen **tidak robust** (hilang pada ZINB dengan dispersi diestimasi).
+- **ANOVA vs Kruskal–Wallis**: ANOVA pada `log engagement` F(3, 1.101) = 9,2257; p = 4,98 × 10⁻⁶; η² = 0,0245, tetapi Levene p = 0,0068 dan normalitas per kelompok ditolak; Kruskal–Wallis H(3) = 39,1744; p < 0,001 menjadi inferensi utama.
+- **Regresi linear berganda**: R² = 0,0898; adjusted R² = 0,0883; topik Doom Spending β = -0,4461, media β = 0,9435, panjang teks β = 0,0131; sentimen negatif tidak signifikan. Residual tidak normal/heteroskedastik sehingga digunakan SE robust HC3.
+- Efek topik, media, dan panjang teks **robust** di berbagai definisi ambang dan model; efek sentimen **tidak robust** (hilang pada ZINB dan regresi linear untuk sentimen negatif).
 
 ## Struktur repositori
 
@@ -47,14 +49,14 @@ frugal-doomspending-article/
 │   ├── sentiment.py               # leksikon baseline
 │   ├── stats.py                   # deskriptif, Chi-Square, Kruskal–Wallis, Dunn
 │   ├── models.py                  # logit, binomial negatif, ZINB, sensitivitas
-│   ├── plots.py                   # Figure 1–4
+│   ├── plots.py                   # Figure 1-6
 │   ├── tables.py                  # tabel CSV + Markdown
 │   ├── reporting.py               # Markdown -> DOCX
 │   └── pipeline.py                # orkestrasi end-to-end
 ├── tests/                         # unit + reproducibility tests
-├── figures/                       # Gambar 1–4 + placeholder Gambar C1
+├── figures/                       # Gambar 1-6 + placeholder Gambar C1
 ├── outputs/
-│   ├── tables/                    # Tabel 1–7, A1, B1–B2 (CSV + Markdown)
+│   ├── tables/                    # Tabel 1-13, A1, B1-B2 (CSV + Markdown)
 │   ├── stats_results.json         # seluruh statistik numerik
 │   ├── analysis_summary.md
 │   └── run_manifest.json          # versi paket, checksum, runtime
@@ -63,12 +65,15 @@ frugal-doomspending-article/
 │   ├── paper/STATISTIKA_UAS_revised.docx
 │   ├── paper/FIGURE_PLACEMENT.md
 │   ├── paper/PAPER_STRUCTURE_CHECKLIST.md
+│   ├── DATA_COLLECTION.md
 │   ├── DATA_DICTIONARY.md
 │   ├── METHODOLOGY.md
 │   ├── REPRODUCIBILITY.md
+│   ├── ASSIGNMENT_COMPLIANCE.md
 │   └── GITHUB_PUBLISHING.md
 ├── notebooks/                     # notebook eksplorasi
 ├── scripts/                       # anonymize data, build DOCX, placeholder
+├── submission/                    # bundel submission UAS (jurnal, dataset, script)
 ├── archive/                       # berkas asli (docx/py) + data mentah privat
 └── .github/workflows/ci.yml
 ```
@@ -115,10 +120,23 @@ python run_pipeline.py --random-draws 10
 - Sumber utama: [`docs/paper/paper.md`](docs/paper/paper.md)
 - Versi Word: [`docs/paper/STATISTIKA_UAS_revised.docx`](docs/paper/STATISTIKA_UAS_revised.docx)
 - Versi PDF: [`docs/paper/STATISTIKA_UAS_revised.pdf`](docs/paper/STATISTIKA_UAS_revised.pdf)
+- Bundel submission: [`submission/README_SUBMISSION.md`](submission/README_SUBMISSION.md)
 - Panduan penempatan gambar: [`docs/paper/FIGURE_PLACEMENT.md`](docs/paper/FIGURE_PLACEMENT.md)
 - Checklist struktur paper: [`docs/paper/PAPER_STRUCTURE_CHECKLIST.md`](docs/paper/PAPER_STRUCTURE_CHECKLIST.md)
 
 Naskah mengikuti struktur `Paper Structure.docx`: Title, Abstract, Introduction, Literature Review, Methodology, Results, Discussion, Conclusion, References, dan lampiran. Formatting yang rusak akibat copy-paste (persamaan, simbol χ²/ε²/κ, tabel, spasi, encoding) sudah diperbaiki; tabel dan gambar diberi nomor serta catatan.
+
+## Kesesuaian dengan ketentuan UAS
+
+Naskah sudah disesuaikan dengan `Ketentuan Jurnal Statistika dan Probabilitas - Ganjil 2026-2027.docx`:
+
+- Abstrak 246 kata (Indonesia) dan 249 kata (Inggris), sesuai batas 150–250 kata.
+- Metode yang diminta tersedia: Chi-Square, ANOVA one-way versus Kruskal–Wallis, korelasi Pearson/Spearman, regresi linear sederhana dan berganda, serta regresi logistik sebagai analisis tambahan.
+- Uji asumsi: Shapiro–Wilk, Levene, Breusch–Pagan, Durbin–Watson, VIF, dan analisis residual.
+- Output lengkap: tabel ANOVA (SS, df, MS, F, p), koefisien regresi (B, SE, t, p, 95% CI), tabel kontingensi, R², adjusted R², F, AIC/BIC, dan post-hoc Tukey/Dunn.
+- Tabel kontribusi anggota ada di Lampiran D (Tabel D1).
+
+Checklist rinci: [`docs/ASSIGNMENT_COMPLIANCE.md`](docs/ASSIGNMENT_COMPLIANCE.md). Protokol scraping: [`docs/DATA_COLLECTION.md`](docs/DATA_COLLECTION.md).
 
 ## Data dan etika
 
@@ -133,8 +151,9 @@ Naskah mengikuti struktur `Paper Structure.docx`: Title, Abstract, Introduction,
 1. **Reliabilitas**: 20% sampel terstratifikasi (n = 634; 413 Doom, 221 Frugal) untuk anotasi dua penilai; Cohen's κ (final menyusul).
 2. **Eksploratif**: Shapiro–Wilk, Kolmogorov–Smirnov, skewness, excess kurtosis, outlier IQR, Pareto 80/20, Gini.
 3. **Asosiasi**: Pearson Chi-Square, Cramér's V, adjusted standardized residuals.
-4. **Komparasi**: Kruskal–Wallis, ε², Dunn's post-hoc Bonferroni.
-5. **Pemodelan**: regresi logistik biner (OR, VIF, Hosmer–Lemeshow, Nagelkerke, AUC), binomial negatif, ZINB, average marginal effects, dan uji sensitivitas ambang.
+4. **Komparasi**: ANOVA one-way, Levene, Tukey HSD, Kruskal–Wallis, ε², dan Dunn's post-hoc Bonferroni.
+5. **Korelasi dan regresi linear**: Pearson/Spearman, regresi linear sederhana dan berganda pada `log(1 + total engagement)`, VIF, residual diagnostics, R², adjusted R², F, AIC/BIC.
+6. **Pemodelan lanjutan**: regresi logistik biner (OR, Hosmer–Lemeshow, Nagelkerke, AUC), binomial negatif, ZINB, average marginal effects, dan uji sensitivitas ambang.
 
 Detail lengkap ada di [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
@@ -154,9 +173,9 @@ Panduan lengkap (termasuk release, Zenodo DOI, dan pemeriksaan data privat) ada 
 Jika menggunakan kode, data, atau naskah ini, sitasi repositori:
 
 ```bibtex
-@misc{jonatan2026frugal,
+@misc{kelompok4_2026frugal,
   title  = {Nabung Ekstrem atau Healing Dulu? Pemodelan Regresi Logistik dan Analisis Sentimen Non-Parametrik terhadap Wacana Frugal Living vs. Doom Spending di Threads},
-  author = {Jonathan},
+  author = {{Kelompok 4 — AI (Aldo Intelligence)}},
   year   = {2026},
   note   = {Repositori penelitian, versi 1.0.0},
   url    = {https://github.com/your-username/frugal-doomspending-article}

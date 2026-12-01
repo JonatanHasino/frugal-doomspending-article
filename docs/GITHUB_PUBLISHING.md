@@ -93,8 +93,8 @@ Enable:
 Search and replace:
 
 - `your-username` in `README.md`, `CITATION.cff`, and this file.
-- `[Nama Mahasiswa]`, `[NIM]`, `[Nama Dosen]`, `[Program Studi]`, `[Nama Universitas]` in `docs/paper/paper.md`.
-- `Jonathan` in `LICENSE` and `CITATION.cff` if the author name differs.
+- Verify the group metadata in `docs/paper/paper.md` (front matter): group name, members/NIM, lecturer, program, and institution.
+- Verify `Kelompok 4 — AI (Aldo Intelligence)` in `LICENSE`, `CITATION.cff`, and `README.md` if the group name changes.
 
 Then rebuild the DOCX:
 

@@ -68,6 +68,18 @@ The test suite asserts the following values. If a dependency upgrade changes a n
 | Hosmer–Lemeshow p | 0.0972 |
 | NB IRR media | 6.5096 |
 | NB IRR Doom | 0.2379 |
+| ANOVA F | 9.2257 |
+| ANOVA eta-squared | 0.0245 |
+| Levene p | 0.0068 |
+| Kruskal-Wallis on log engagement H | 39.1744 |
+| Simple regression R-squared | 0.0257 |
+| Simple regression word_count beta | 0.0108 |
+| Multiple regression R-squared | 0.0898 |
+| Multiple regression adjusted R-squared | 0.0883 |
+| Multiple regression Doom beta | -0.4461 |
+| Multiple regression media beta | 0.9435 |
+| Multiple regression word_count beta | 0.0131 |
+| Delta R-squared | 0.0641 |
 
 ## 4. Tests
 
@@ -79,7 +91,7 @@ Test groups:
 
 - `tests/test_metrics.py`: formatting, Gini, Lorenz, top-share.
 - `tests/test_data.py`: cleaning counts, sentiment crosstab, stratified sample.
-- `tests/test_analysis.py`: Table 1, 2, 3, 4, 5, 6 values; primary outcome event count.
+- `tests/test_analysis.py`: Table 1–13 values; primary outcome event count.
 - `tests/test_pipeline_smoke.py`: end-to-end smoke test in a temporary directory.
 
 ## 5. Randomness and determinism

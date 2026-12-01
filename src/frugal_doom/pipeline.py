@@ -48,6 +48,14 @@ from .data import (
     sha256_file,
     write_interrater_template,
 )
+from .linear import (
+    add_linear_features,
+    anova_analysis,
+    compare_linear_models,
+    correlation_pairs,
+    fit_multiple_linear,
+    fit_simple_linear,
+)
 from .models import (
     fit_logistic,
     fit_negative_binomial,
@@ -56,6 +64,8 @@ from .models import (
 )
 from .plots import (
     plot_forest,
+    plot_linear_descriptives,
+    plot_linear_diagnostics,
     plot_model_diagnostics,
     plot_pareto_lorenz,
     plot_quadrant_replies,
@@ -127,6 +137,11 @@ def _summary_payload(
     negative_binomial: dict[str, Any],
     zinb: dict[str, Any] | None,
     sensitivity: dict[str, Any],
+    anova: dict[str, Any],
+    correlation: pd.DataFrame,
+    simple_linear: dict[str, Any],
+    multiple_linear: dict[str, Any],
+    model_comparison: pd.DataFrame,
     lexicon: pd.DataFrame,
 ) -> dict[str, Any]:
     return {
@@ -174,6 +189,30 @@ def _summary_payload(
             else {"table": zinb["table"].to_dict(orient="records"), "metrics": zinb["metrics"]}
         ),
         "sensitivity": sensitivity["table"].to_dict(orient="records"),
+        "anova": {
+            "group_table": anova["group_table"].to_dict(orient="records"),
+            "anova_table": anova["anova_table"].to_dict(orient="records"),
+            "tukey_table": anova["tukey_table"].to_dict(orient="records"),
+            "levene_stat": anova["levene_stat"],
+            "levene_p": anova["levene_p"],
+            "welch_f": anova["welch_f"],
+            "welch_p": anova["welch_p"],
+            "h_stat": anova["h_stat"],
+            "h_p": anova["h_p"],
+            "f_stat": anova["f_stat"],
+            "f_p": anova["f_p"],
+            "eta_squared": anova["eta_squared"],
+        },
+        "correlation": correlation.to_dict(orient="records"),
+        "simple_linear": {
+            "table": simple_linear["table"].to_dict(orient="records"),
+            "metrics": simple_linear["metrics"],
+        },
+        "multiple_linear": {
+            "table": multiple_linear["table"].to_dict(orient="records"),
+            "metrics": multiple_linear["metrics"],
+        },
+        "model_comparison": model_comparison.to_dict(orient="records"),
         "lexicon": lexicon.to_dict(orient="records"),
     }
 
@@ -197,6 +236,11 @@ def _write_summary_markdown(payload: dict[str, Any], path: Path) -> None:
         f"- Logit: Nagelkerke R² = {logit['metrics']['nagelkerke']:.4f}; AUC = {logit['metrics']['auc']:.4f}; "
         f"Hosmer–Lemeshow p = {logit['metrics']['hosmer_lemeshow']['p_value']:.4f}.",
         f"- Binomial negatif (α = 1,0): AIC = {nb['metrics']['aic']:.2f}.",
+        f"- ANOVA log engagement: F = {payload['anova']['f_stat']:.4f}; p = {payload['anova']['f_p']:.4e}; "
+        f"η² = {payload['anova']['eta_squared']:.4f}.",
+        f"- Regresi linear berganda: R² = {payload['multiple_linear']['metrics']['r2']:.4f}; "
+        f"adjusted R² = {payload['multiple_linear']['metrics']['adj_r2']:.4f}; "
+        f"F = {payload['multiple_linear']['metrics']['f']:.4f}.",
         "",
         "## Statistika deskriptif",
         "",
@@ -205,6 +249,14 @@ def _write_summary_markdown(payload: dict[str, Any], path: Path) -> None:
         "## Tabel logit",
         "",
         pd.DataFrame(logit["table"]).to_markdown(index=False, floatfmt=".4f"),
+        "",
+        "## ANOVA log engagement",
+        "",
+        pd.DataFrame(payload["anova"]["anova_table"]).to_markdown(index=False, floatfmt=".4f"),
+        "",
+        "## Regresi linear berganda",
+        "",
+        pd.DataFrame(payload["multiple_linear"]["table"]).to_markdown(index=False, floatfmt=".4f"),
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -254,6 +306,14 @@ def run_pipeline(
     negative_binomial = fit_negative_binomial(df, alpha=1.0)
     zinb = fit_zero_inflated_negative_binomial(df)
     sensitivity = sensitivity_thresholds(df, n_random=n_random, seed=seed)
+
+    LOGGER.info("5b/7 ANOVA, korelasi, dan regresi linear")
+    linear_df = add_linear_features(df)
+    anova = anova_analysis(linear_df)
+    correlation = correlation_pairs(linear_df)
+    simple_linear = fit_simple_linear(linear_df)
+    multiple_linear = fit_multiple_linear(linear_df)
+    model_comparison = compare_linear_models(simple_linear, multiple_linear)
     lexicon = lexicon_frame()
 
     results: dict[str, Any] = {
@@ -269,6 +329,11 @@ def run_pipeline(
         "negative_binomial": negative_binomial,
         "zinb": zinb,
         "sensitivity": sensitivity,
+        "anova": anova,
+        "correlation": correlation,
+        "simple_linear": simple_linear,
+        "multiple_linear": multiple_linear,
+        "model_comparison": model_comparison,
         "lexicon": lexicon,
     }
 
@@ -285,6 +350,17 @@ def run_pipeline(
                 logit["calibration"],
                 figures_dir / "figure_4_model_diagnostics.png",
             ),
+            plot_linear_descriptives(
+                linear_df,
+                anova,
+                correlation,
+                simple_linear,
+                figures_dir / "figure_5_linear_descriptives.png",
+            ),
+            plot_linear_diagnostics(
+                multiple_linear,
+                figures_dir / "figure_6_linear_diagnostics.png",
+            ),
         ]
 
     LOGGER.info("7/7 Menulis hasil JSON dan manifest")
@@ -300,6 +376,11 @@ def run_pipeline(
         negative_binomial=negative_binomial,
         zinb=zinb,
         sensitivity=sensitivity,
+        anova=anova,
+        correlation=correlation,
+        simple_linear=simple_linear,
+        multiple_linear=multiple_linear,
+        model_comparison=model_comparison,
         lexicon=lexicon,
     )
     _write_json(output_dir / "stats_results.json", payload)

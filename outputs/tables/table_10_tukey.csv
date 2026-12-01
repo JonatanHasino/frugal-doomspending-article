@@ -1,0 +1,7 @@
+﻿group1,group2,meandiff,p_adj,lower,upper,reject,group1_label,group2_label
+Doom-Negatif,Doom-Positif,-0.0794,0.867,-0.3439,0.1852,False,Doom–Negatif,Doom–Positif
+Doom-Negatif,Frugal-Negatif,0.4592,0.0179,0.0567,0.8618,True,Doom–Negatif,Frugal–Negatif
+Doom-Negatif,Frugal-Positif,0.3834,0.003,0.0993,0.6675,True,Doom–Negatif,Frugal–Positif
+Doom-Positif,Frugal-Negatif,0.5386,0.0026,0.1439,0.9333,True,Doom–Positif,Frugal–Negatif
+Doom-Positif,Frugal-Positif,0.4628,0.0001,0.1899,0.7356,True,Doom–Positif,Frugal–Positif
+Frugal-Negatif,Frugal-Positif,-0.0758,0.9639,-0.4839,0.3322,False,Frugal–Negatif,Frugal–Positif

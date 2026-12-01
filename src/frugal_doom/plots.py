@@ -13,9 +13,11 @@ import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from scipy import stats
 
 from .config import METRIC_LABELS, QUADRANT_LABELS, QUADRANT_ORDER
 from .formatting import fmt_num, fmt_or_ci
+from .linear import lowess_line
 from .models import roc_and_calibration
 from .stats import lorenz_curve, top_share
 
@@ -318,6 +320,240 @@ def plot_model_diagnostics(
     axes[1].set_xlabel("Probabilitas prediksi rata-rata per desil")
     axes[1].set_ylabel("Proporsi observasi Y = 1")
     axes[1].set_title("B. Kalibrasi Hosmer–Lemeshow")
+
+    fig.tight_layout()
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return path
+
+
+def plot_linear_descriptives(
+    df: pd.DataFrame,
+    anova_result: dict,
+    correlation: pd.DataFrame,
+    simple_result: dict,
+    path: str | Path,
+) -> Path:
+    """Figure 5: distribution, scatter, and quadrant summaries for the linear analysis."""
+    apply_style()
+    fig, axes = plt.subplots(2, 2, figsize=(12.5, 9.2))
+
+    values = df["log_engagement"].to_numpy()
+    axes[0, 0].hist(values, bins=40, density=True, color="#4c78a8", alpha=0.75, edgecolor="white")
+    x_grid = np.linspace(values.min(), values.max(), 300)
+    axes[0, 0].plot(
+        x_grid,
+        stats.norm.pdf(x_grid, values.mean(), values.std(ddof=1)),
+        color="#d62728",
+        linewidth=1.8,
+        label="Normal teoretis",
+    )
+    axes[0, 0].set_title("A. Histogram log(1 + total engagement)")
+    axes[0, 0].set_xlabel("log(1 + total engagement)")
+    axes[0, 0].set_ylabel("Densitas")
+    axes[0, 0].legend(loc="upper right", frameon=True, framealpha=0.9)
+    axes[0, 0].text(
+        0.02,
+        0.96,
+        f"Skewness = {fmt_num(stats.skew(values), 3)}\n"
+        f"Excess kurtosis = {fmt_num(stats.kurtosis(values), 3)}",
+        transform=axes[0, 0].transAxes,
+        va="top",
+        fontsize=8.3,
+        bbox={"boxstyle": "round,pad=0.3", "fc": "white", "ec": "#cccccc", "alpha": 0.9},
+    )
+
+    axes[0, 1].scatter(
+        df["word_count"],
+        df["log_engagement"],
+        s=8,
+        alpha=0.22,
+        color="#4c78a8",
+        edgecolors="none",
+    )
+    x_line = np.linspace(df["word_count"].min(), df["word_count"].max(), 200)
+    intercept = simple_result["table"].set_index("variable").loc["Intercept", "beta"]
+    slope = simple_result["table"].set_index("variable").loc["word_count", "beta"]
+    axes[0, 1].plot(
+        x_line,
+        intercept + slope * x_line,
+        color="#d62728",
+        linewidth=2.0,
+        label="Regresi linear sederhana",
+    )
+    lowess_x, lowess_y = lowess_line(df["word_count"], df["log_engagement"], frac=0.2)
+    axes[0, 1].plot(lowess_x, lowess_y, color="#2a9d8f", linewidth=1.6, label="LOWESS")
+    pearson = correlation[correlation["x"] == "word_count"].iloc[0]
+    axes[0, 1].text(
+        0.02,
+        0.96,
+        f"Pearson r = {fmt_num(pearson['pearson_r'], 3)}\n"
+        f"Spearman ρ = {fmt_num(pearson['spearman_rho'], 3)}",
+        transform=axes[0, 1].transAxes,
+        va="top",
+        fontsize=8.3,
+        bbox={"boxstyle": "round,pad=0.3", "fc": "white", "ec": "#cccccc", "alpha": 0.9},
+    )
+    axes[0, 1].set_title("B. Panjang teks versus engagement")
+    axes[0, 1].set_xlabel("Jumlah kata")
+    axes[0, 1].set_ylabel("log(1 + total engagement)")
+    axes[0, 1].legend(loc="upper right", frameon=True, framealpha=0.9)
+
+    palette = {
+        "Frugal-Positif": COLORS["frugal"],
+        "Frugal-Negatif": "#7fb7ae",
+        "Doom-Positif": COLORS["doom"],
+        "Doom-Negatif": "#f2a58c",
+    }
+    quadrant_data = anova_result["data"]
+    sns.boxplot(
+        data=quadrant_data,
+        x="quadrant",
+        y="log_engagement",
+        order=QUADRANT_ORDER,
+        hue="quadrant",
+        palette=palette,
+        legend=False,
+        width=0.55,
+        linewidth=1.0,
+        fliersize=3,
+        ax=axes[1, 0],
+    )
+    axes[1, 0].set_xticks(range(len(QUADRANT_ORDER)))
+    axes[1, 0].set_xticklabels([QUADRANT_LABELS[q] for q in QUADRANT_ORDER], rotation=12)
+    axes[1, 0].set_title("C. log engagement per kuadran")
+    axes[1, 0].set_xlabel("Kuadran topik–sentimen")
+    axes[1, 0].set_ylabel("log(1 + total engagement)")
+    axes[1, 0].text(
+        0.02,
+        0.96,
+        f"ANOVA F({anova_result['anova_table'].loc[0, 'df']}, "
+        f"{anova_result['anova_table'].loc[1, 'df']}) = {fmt_num(anova_result['f_stat'], 2)}\n"
+        f"p {('< 0,001' if anova_result['f_p'] < 0.001 else '= ' + fmt_num(anova_result['f_p'], 4))}; "
+        f"η² = {fmt_num(anova_result['eta_squared'], 3)}",
+        transform=axes[1, 0].transAxes,
+        va="top",
+        fontsize=8.3,
+        bbox={"boxstyle": "round,pad=0.3", "fc": "white", "ec": "#cccccc", "alpha": 0.9},
+    )
+
+    summary = anova_result["group_table"]
+    means = summary["mean_log"].to_numpy()
+    errors = 1.96 * summary["sd_log"].to_numpy() / np.sqrt(summary["n"].to_numpy())
+    bars = axes[1, 1].bar(
+        range(len(summary)),
+        means,
+        yerr=errors,
+        capsize=4,
+        color=[palette[q] for q in summary["quadrant"]],
+        edgecolor="white",
+        linewidth=0.8,
+    )
+    axes[1, 1].set_xticks(range(len(summary)))
+    axes[1, 1].set_xticklabels([QUADRANT_LABELS[q] for q in summary["quadrant"]], rotation=12)
+    axes[1, 1].set_title("D. Rata-rata log engagement dan 95% CI")
+    axes[1, 1].set_xlabel("Kuadran topik–sentimen")
+    axes[1, 1].set_ylabel("Mean log(1 + total engagement)")
+    for bar, value in zip(bars, means, strict=False):
+        axes[1, 1].text(
+            bar.get_x() + bar.get_width() / 2,
+            value + 0.03,
+            fmt_num(value, 3),
+            ha="center",
+            va="bottom",
+            fontsize=8.3,
+        )
+
+    fig.tight_layout()
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return path
+
+
+def plot_linear_diagnostics(multiple_result: dict, path: str | Path) -> Path:
+    """Figure 6: residual diagnostics for the multiple linear regression."""
+    apply_style()
+    predictions = multiple_result["predictions"]
+    metrics = multiple_result["metrics"]
+    fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.8))
+
+    axes[0, 0].scatter(
+        predictions["fitted"],
+        predictions["residual"],
+        s=8,
+        alpha=0.22,
+        color="#4c78a8",
+        edgecolors="none",
+    )
+    axes[0, 0].axhline(0, color="#d62728", linestyle="--", linewidth=1.0)
+    lowess_x, lowess_y = lowess_line(predictions["fitted"], predictions["residual"], frac=0.2)
+    axes[0, 0].plot(lowess_x, lowess_y, color="#2a9d8f", linewidth=1.5)
+    axes[0, 0].set_title("A. Residual versus fitted")
+    axes[0, 0].set_xlabel("Fitted values")
+    axes[0, 0].set_ylabel("Residual")
+
+    stats.probplot(predictions["residual"], dist="norm", plot=axes[0, 1])
+    axes[0, 1].set_title("B. Q–Q plot residual")
+    axes[0, 1].set_xlabel("Quantile teoretis")
+    axes[0, 1].set_ylabel("Quantile sampel")
+
+    axes[1, 0].scatter(
+        predictions["fitted"],
+        np.sqrt(np.abs(predictions["std_residual"])),
+        s=8,
+        alpha=0.22,
+        color="#4c78a8",
+        edgecolors="none",
+    )
+    lowess_x, lowess_y = lowess_line(
+        predictions["fitted"], np.sqrt(np.abs(predictions["std_residual"])), frac=0.2
+    )
+    axes[1, 0].plot(lowess_x, lowess_y, color="#2a9d8f", linewidth=1.5)
+    axes[1, 0].set_title("C. Scale–location")
+    axes[1, 0].set_xlabel("Fitted values")
+    axes[1, 0].set_ylabel("√|standardized residual|")
+
+    axes[1, 1].hist(
+        predictions["residual"],
+        bins=40,
+        density=True,
+        color="#4c78a8",
+        alpha=0.75,
+        edgecolor="white",
+    )
+    grid = np.linspace(predictions["residual"].min(), predictions["residual"].max(), 300)
+    axes[1, 1].plot(
+        grid,
+        stats.norm.pdf(grid, predictions["residual"].mean(), predictions["residual"].std(ddof=1)),
+        color="#d62728",
+        linewidth=1.7,
+    )
+    axes[1, 1].set_title("D. Distribusi residual")
+    axes[1, 1].set_xlabel("Residual")
+    axes[1, 1].set_ylabel("Densitas")
+    shapiro_text = (
+        "p < 0,001" if metrics["shapiro_p"] < 0.001 else f"p = {fmt_num(metrics['shapiro_p'], 4)}"
+    )
+    bp_text = (
+        "p < 0,001"
+        if metrics["breusch_pagan_p"] < 0.001
+        else f"p = {fmt_num(metrics['breusch_pagan_p'], 4)}"
+    )
+    axes[1, 1].text(
+        0.02,
+        0.96,
+        f"Shapiro–Wilk {shapiro_text}\n"
+        f"Breusch–Pagan {bp_text}\n"
+        f"Durbin–Watson = {fmt_num(metrics['durbin_watson'], 3)}",
+        transform=axes[1, 1].transAxes,
+        va="top",
+        fontsize=8.0,
+        bbox={"boxstyle": "round,pad=0.3", "fc": "white", "ec": "#cccccc", "alpha": 0.9},
+    )
 
     fig.tight_layout()
     path = Path(path)

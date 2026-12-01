@@ -68,3 +68,14 @@ tetapi formatting, struktur kode, pelaporan, dan ketahanan analisis diperbaiki.
   Setelah anotasi manual 20% selesai, κ dan hasil sentimen dapat berubah.
 - Placeholder Gambar C1 harus diganti dengan tangkapan layar anonim.
 - Data mentah lengkap dengan username/URL tidak dipublikasikan.
+
+## Penyesuaian dengan Ketentuan UAS Statistika dan Probabilitas 2026/2027
+
+- Abstrak Indonesia dan Inggris dipangkas ke 246 dan 249 kata (batas 150–250).
+- Menambahkan H0/H1 eksplisit untuk setiap analisis (H0a/H1a–H0g/H1g).
+- Menambahkan ANOVA one-way pada `log(1 + total_engagement)` dan pembandingannya dengan Kruskal–Wallis, Levene, Welch ANOVA, η², dan Tukey HSD.
+- Menambahkan korelasi Pearson/Spearman, regresi linear sederhana, dan regresi linear berganda dengan VIF, R², adjusted R², F, AIC/BIC, serta diagnostik residual (Shapiro–Wilk, Breusch–Pagan, Durbin–Watson, Q–Q, residual vs fitted).
+- Menambahkan Gambar 5 (histogram, scatter, boxplot, bar chart) dan Gambar 6 (diagnostik residual).
+- Menambahkan Tabel 8–13 (ANOVA, Tukey, korelasi, regresi, perbandingan model).
+- Menambahkan data collection protocol, assignment compliance checklist, dan Tabel D1 kontribusi anggota.
+- Memperbarui cover dan front matter dengan identitas Kelompok 4, Program Studi Teknologi Informasi, dan Universitas Internasional Batam.

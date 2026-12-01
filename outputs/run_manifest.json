@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-26T17:20:00.047100+00:00",
-  "runtime_seconds": 12.284,
+  "generated_at_utc": "2026-12-01T13:32:14.808544+00:00",
+  "runtime_seconds": 26.614,
   "seed": 42,
   "n_random_draws": 100,
   "software": {
@@ -56,7 +56,9 @@
       "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_1_pareto_lorenz.png",
       "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_2_quadrant_replies.png",
       "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_3_forest_logit.png",
-      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_4_model_diagnostics.png"
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_4_model_diagnostics.png",
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_5_linear_descriptives.png",
+      "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\figures\\figure_6_linear_diagnostics.png"
     ],
     "tables": {
       "table_1_descriptives.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_1_descriptives.csv",
@@ -73,6 +75,18 @@
       "table_6_negative_binomial.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_6_negative_binomial.md",
       "table_7_ame.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_7_ame.csv",
       "table_7_ame.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_7_ame.md",
+      "table_8_anova_groups.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_8_anova_groups.csv",
+      "table_8_anova_groups.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_8_anova_groups.md",
+      "table_9_anova.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_9_anova.csv",
+      "table_9_anova.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_9_anova.md",
+      "table_10_tukey.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_10_tukey.csv",
+      "table_10_tukey.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_10_tukey.md",
+      "table_11_correlation.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_11_correlation.csv",
+      "table_11_correlation.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_11_correlation.md",
+      "table_12_regression.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_12_regression.csv",
+      "table_12_regression.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_12_regression.md",
+      "table_13_model_comparison.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_13_model_comparison.csv",
+      "table_13_model_comparison.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_13_model_comparison.md",
       "table_a1_lexicon.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_a1_lexicon.csv",
       "table_a1_lexicon.md": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_a1_lexicon.md",
       "table_b1_sensitivity.csv": "C:\\Users\\jonat\\OneDrive\\Documents\\frugal-doomspending-article\\outputs\\tables\\table_b1_sensitivity.csv",

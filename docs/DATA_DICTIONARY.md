@@ -59,6 +59,8 @@ Removed from the public release: `username`, `url`, media `src`/`alt`, `links`, 
 | `X2,Neg` | `sent_Negatif` (reference: Netral) | Sentiment predictor |
 | `X3` | `word_count` | Text-length predictor |
 | `X4` | `has_media` | Media-presence predictor |
+| `log_engagement` | `ln(1 + total_engagement)` | Interval outcome for ANOVA and linear regression |
+| `quadrant` | Four non-neutral topic–sentiment combinations | Grouping variable for ANOVA/Tukey and Kruskal–Wallis |
 
 ## Descriptive numbers
 

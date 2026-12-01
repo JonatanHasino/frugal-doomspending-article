@@ -104,7 +104,36 @@ For each engagement metric `m ∈ {likes, replies, total_engagement}`:
   - Nagelkerke pseudo-R² and Cox–Snell R².
   - ROC-AUC and Brier score.
 
-## 8. Count models
+## 8. ANOVA, correlation, and linear regression
+
+### 8.1 One-way ANOVA versus Kruskal-Wallis
+
+- Outcome: `log_engagement = ln(1 + total_engagement)`.
+- Groups: four non-neutral quadrants (n = 1,105).
+- Assumption checks: Shapiro-Wilk per group; Levene test (center = median).
+- Classic one-way ANOVA: between/within/total SS, df, MS, F, p, eta-squared.
+- Welch ANOVA as a heteroscedasticity-robust parametric alternative.
+- Kruskal-Wallis on the same outcome as the primary non-parametric comparison.
+- Tukey HSD post-hoc for the classic ANOVA; Dunn's test is used for the reply outcome in the main analysis.
+
+### 8.2 Correlation
+
+- Pearson correlation for linear association.
+- Spearman rank correlation for monotonic association.
+- Pairs: word_count vs log_engagement, word_count vs total_engagement, word_count vs replies, likes vs replies, total_engagement vs replies.
+- Because `log1p` is monotonic, Spearman for word_count vs log_engagement equals Spearman for word_count vs total_engagement.
+
+### 8.3 Simple and multiple linear regression
+
+- Model 1: `log_engagement ~ word_count`.
+- Model 2: `log_engagement ~ is_doom + sent_Positif + sent_Negatif + word_count + has_media`.
+- Estimation: OLS; Model 2 uses HC3 heteroscedasticity-robust standard errors.
+- VIF for multicollinearity.
+- Residual diagnostics: Shapiro-Wilk, Q-Q plot, Breusch-Pagan, Durbin-Watson, residual vs fitted, scale-location.
+- Model comparison: R-squared, adjusted R-squared, F, AIC, BIC, RMSE, delta R-squared.
+- Coefficients on the log scale are interpreted as percentage changes in the geometric mean via `100 × (exp(beta) − 1)`.
+
+## 9. Count models
 
 ### 8.1 Negative binomial GLM (fixed dispersion)
 
@@ -122,7 +151,7 @@ For each engagement metric `m ∈ {likes, replies, total_engagement}`:
 - Dispersion `α` estimated by maximum likelihood.
 - Reported as a sensitivity analysis, not as the primary model, because the zero-inflation component is intentionally parsimonious and the public data lack exposure/algorithmic covariates.
 
-## 9. Sensitivity analysis
+## 10. Sensitivity analysis
 
 Five definitions of the high-engagement outcome:
 
@@ -136,7 +165,7 @@ Five definitions of the high-engagement outcome:
 
 For the random tie-break rules, the reported OR and p-value are medians over 100 draws; the 95% range is the 2.5th–97.5th percentile of the OR distribution. The random seed is 42 plus the draw index.
 
-## 10. Software and reproducibility
+## 11. Software and reproducibility
 
 - Python 3.12 (tested on Windows; CI uses Ubuntu with Python 3.12).
 - `numpy`, `pandas`, `scipy`, `statsmodels`, `scikit-learn`, `matplotlib`, `seaborn`, `python-docx`, `tabulate`.
@@ -145,7 +174,7 @@ For the random tie-break rules, the reported OR and p-value are medians over 100
 - Tests: `pytest`.
 - Outputs: `outputs/tables/`, `outputs/stats_results.json`, `outputs/run_manifest.json`, `figures/`.
 
-## 11. Known limitations
+## 12. Known limitations
 
 - Lexicon sentiment is not manually validated yet; Netral is 65.15% of the sample.
 - No follower counts, algorithmic exposure, or posting-time metadata.
