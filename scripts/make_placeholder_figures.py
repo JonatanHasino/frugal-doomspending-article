@@ -12,6 +12,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
+plt.rcParams["font.family"] = "Times New Roman"
+
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "figures"
 

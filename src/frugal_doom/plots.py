@@ -37,7 +37,7 @@ def apply_style() -> None:
     sns.set_theme(style="whitegrid", context="paper")
     plt.rcParams.update(
         {
-            "font.family": "DejaVu Sans",
+            "font.family": "Times New Roman",
             "font.size": 9.5,
             "axes.titlesize": 10.5,
             "axes.titleweight": "bold",
