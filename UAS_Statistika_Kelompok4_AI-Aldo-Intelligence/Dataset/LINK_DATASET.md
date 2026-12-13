@@ -5,10 +5,17 @@ https://github.com/JonatanHasino/frugal-doomspending-article
 
 ## Dataset mentah (anonim)
 
+JSON:
 - Doom Spending:
   https://raw.githubusercontent.com/JonatanHasino/frugal-doomspending-article/main/data/raw/doom_spending.json
 - Frugal Living:
   https://raw.githubusercontent.com/JonatanHasino/frugal-doomspending-article/main/data/raw/frugal_living.json
+
+CSV:
+- Doom Spending:
+  https://raw.githubusercontent.com/JonatanHasino/frugal-doomspending-article/main/UAS_Statistika_Kelompok4_AI-Aldo-Intelligence/Dataset/doom_spending_raw.csv
+- Frugal Living:
+  https://raw.githubusercontent.com/JonatanHasino/frugal-doomspending-article/main/UAS_Statistika_Kelompok4_AI-Aldo-Intelligence/Dataset/frugal_living_raw.csv
 
 ## Dataset hasil preprocessing
 

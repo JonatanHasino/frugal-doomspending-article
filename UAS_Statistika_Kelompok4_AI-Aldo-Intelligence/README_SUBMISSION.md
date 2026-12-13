@@ -23,7 +23,10 @@ UAS_Statistika_Kelompok4_AI-Aldo-Intelligence/
 ├── Dataset/
 │   ├── doom_spending_raw_anonymized.json
 │   ├── frugal_living_raw_anonymized.json
+│   ├── doom_spending_raw.csv
+│   ├── frugal_living_raw.csv
 │   ├── analysis_dataset_preprocessed.csv
+│   ├── DATA_DICTIONARY.md
 │   └── LINK_DATASET.md
 ├── Instrumen/
 │   ├── PROTOKOL_SCRAPING.md
