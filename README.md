@@ -7,13 +7,13 @@ Program Studi Teknologi Informasi, Universitas Internasional Batam
 
 ## Tentang artikel
 
-Artikel ini membandingkan dua kutub wacana keuangan di Threads: disiplin hemat (*frugal living*) dan konsumsi impulsif berbasis tekanan psikologis (*doom spending*). Data dikumpulkan melalui *scraping* pada 21 November 2026. Setelah pembersihan, sampel mencakup **3.171 unggahan** (Doom Spending 2.065; Frugal Living 1.106).
+Artikel ini membandingkan dua kutub wacana keuangan di Threads: disiplin hemat (*frugal living*) dan konsumsi impulsif berbasis tekanan psikologis (*doom spending*). Data dikumpulkan melalui *scraping* pada 21 November 2026. Setelah pembersihan, sampel mencakup 3.171 unggahan (Doom Spending 2.065; Frugal Living 1.106).
 
 Analisis mencakup statistika deskriptif, Chi-Square, ANOVA yang dibandingkan dengan Kruskal–Wallis, korelasi Pearson/Spearman, regresi linear sederhana dan berganda, serta regresi logistik. Uji asumsi yang dilaporkan mencakup Shapiro–Wilk, Levene, Breusch–Pagan, Durbin–Watson, VIF, dan analisis residual.
 
 ## Temuan utama
 
-- Distribusi interaksi sangat menceng kanan: 20% unggahan teratas menguasai **99,52% likes** (Gini = 0,9869).
+- Distribusi interaksi sangat menceng kanan: 20% unggahan teratas menguasai 99,52% likes (Gini = 0,9869).
 - Topik dan sentimen berasosiasi signifikan tetapi kecil: χ²(2) = 42,9256; p = 4,77 × 10⁻¹⁰; Cramér's V = 0,1163.
 - Kuadran Frugal Living memicu *replies* lebih tinggi daripada kuadran Doom Spending: H(3) = 55,1633; p < 0,001; ε² = 0,0474.
 - ANOVA pada *log engagement*: F(3, 1.101) = 9,2257; p < 0,001; η² = 0,0245. Asumsi normalitas dan homogenitas tidak terpenuhi, sehingga Kruskal–Wallis menjadi inferensi utama.
