@@ -29,11 +29,11 @@ from docx.shared import Cm, Pt, RGBColor
 from .config import PAPER_DOCX, PAPER_MD, PROJECT_ROOT
 
 BODY_FONT = "Times New Roman"
-MONO_FONT = "Consolas"
-INK = RGBColor(0x1A, 0x1A, 0x1A)
-MUTED = RGBColor(0x59, 0x59, 0x59)
-ACCENT = RGBColor(0x1F, 0x3A, 0x5F)
-TABLE_HEADER_FILL = "DCE6F1"
+MONO_FONT = BODY_FONT
+INK = RGBColor(0x00, 0x00, 0x00)
+MUTED = RGBColor(0x00, 0x00, 0x00)
+ACCENT = RGBColor(0x00, 0x00, 0x00)
+TABLE_HEADER_FILL = "E7E6E6"
 PLACEHOLDER_FILL = "F2F2F2"
 
 _INLINE_RE = re.compile(r"(\*\*.+?\*\*|\*[^*]+?\*|`[^`]+?`|\[[^\]]+?\]\([^)]+?\))")
@@ -168,7 +168,7 @@ def _add_numpages_field(paragraph) -> None:
     run._r.append(end)
 
 
-def _add_bottom_border(paragraph, color: str = "1F3A5F", size: int = 6) -> None:
+def _add_bottom_border(paragraph, color: str = "000000", size: int = 6) -> None:
     p_pr = paragraph._p.get_or_add_pPr()
     borders = OxmlElement("w:pBdr")
     bottom = OxmlElement("w:bottom")
@@ -203,9 +203,9 @@ def _setup_document(doc: Document, meta: dict[str, str]) -> None:
     normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
     heading_specs = {
-        "Heading 1": (14, True, 18, 8),
-        "Heading 2": (12, True, 14, 6),
-        "Heading 3": (12, True, 10, 4),
+        "Heading 1": (16, True, 24, 10),
+        "Heading 2": (14, True, 18, 8),
+        "Heading 3": (12, True, 12, 6),
     }
     for style_name, (size, bold, before, after) in heading_specs.items():
         style = doc.styles[style_name]
@@ -218,6 +218,9 @@ def _setup_document(doc: Document, meta: dict[str, str]) -> None:
         style.paragraph_format.space_after = Pt(after)
         style.paragraph_format.keep_with_next = True
         style.paragraph_format.line_spacing = 1.15
+        style.paragraph_format.alignment = (
+            WD_ALIGN_PARAGRAPH.CENTER if style_name == "Heading 1" else WD_ALIGN_PARAGRAPH.LEFT
+        )
 
     for style_name in ("List Bullet", "List Number"):
         style = doc.styles[style_name]
@@ -247,8 +250,8 @@ def _setup_header_footer(doc: Document, meta: dict[str, str]) -> None:
     header = section.header.paragraphs[0]
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     run = header.add_run(meta.get("running_head", "Frugal Living vs. Doom Spending di Threads"))
-    _set_run_font(run, size=8.5, italic=True, color=MUTED)
-    _add_bottom_border(header, color="BFBFBF", size=4)
+    _set_run_font(run, size=9, italic=True, color=MUTED)
+    _add_bottom_border(header, color="000000", size=4)
 
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -280,8 +283,8 @@ def _add_inline_runs(paragraph, text: str, size: float | None = None) -> None:
             _set_run_font(run, size=size, italic=True)
         elif token.startswith("`") and token.endswith("`"):
             run = paragraph.add_run(token[1:-1])
-            _set_run_font(run, name=MONO_FONT, size=(size or 10) - 1)
-            run.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+            _set_run_font(run, name=MONO_FONT, size=size)
+            run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
         elif token.startswith("["):
             link_match = re.match(r"\[([^\]]+)\]\(([^)]+)\)", token)
             if link_match:
@@ -308,12 +311,12 @@ def _add_caption(doc: Document, text: str, *, figure: bool = False) -> None:
     label, separator, rest = text.partition(".")
     if separator:
         run = paragraph.add_run(label + ".")
-        _set_run_font(run, size=9.5, bold=True, italic=False)
+        _set_run_font(run, size=12, bold=True, italic=False)
         run = paragraph.add_run(rest)
-        _set_run_font(run, size=9.5, italic=True)
+        _set_run_font(run, size=12, italic=True)
     else:
         run = paragraph.add_run(text)
-        _set_run_font(run, size=9.5, italic=True)
+        _set_run_font(run, size=12, italic=True)
 
 
 def _add_note(doc: Document, text: str) -> None:
@@ -324,7 +327,7 @@ def _add_note(doc: Document, text: str) -> None:
     paragraph.paragraph_format.line_spacing = 1.0
     paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
     run = paragraph.add_run(text)
-    _set_run_font(run, size=8.5, italic=True, color=MUTED)
+    _set_run_font(run, size=10, italic=True, color=MUTED)
 
 
 def _add_equation(doc: Document, text: str) -> None:
@@ -335,7 +338,7 @@ def _add_equation(doc: Document, text: str) -> None:
     paragraph.paragraph_format.space_after = Pt(6)
     paragraph.paragraph_format.line_spacing = 1.0
     run = paragraph.add_run(text)
-    _set_run_font(run, name="Cambria Math", size=12)
+    _set_run_font(run, name=BODY_FONT, size=12)
     run.font.color.rgb = INK
 
 
@@ -347,7 +350,7 @@ def _add_code_block(doc: Document, code_lines: list[str]) -> None:
     cell.width = Cm(16.0)
     table.columns[0].width = Cm(16.0)
     _set_cell_shading(cell, "F7F7F7")
-    _set_cell_borders(cell, color="BFBFBF", size=4, dashed=False)
+    _set_cell_borders(cell, color="000000", size=4, dashed=False)
     _set_cell_margins(cell, top=90, start=120, bottom=90, end=120)
 
     first = True
@@ -360,8 +363,8 @@ def _add_code_block(doc: Document, code_lines: list[str]) -> None:
         paragraph.paragraph_format.space_after = Pt(0)
         paragraph.paragraph_format.line_spacing = 1.0
         run = paragraph.add_run(line.replace("\t", "    "))
-        _set_run_font(run, name=MONO_FONT, size=8.5)
-        run.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
+        _set_run_font(run, name=MONO_FONT, size=10)
+        run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
@@ -447,19 +450,19 @@ def _add_placeholder(
     paragraph.paragraph_format.space_before = Pt(12)
     paragraph.paragraph_format.space_after = Pt(2)
     run = paragraph.add_run("PLACEHOLDER GAMBAR")
-    _set_run_font(run, size=10, bold=True, color=RGBColor(0x80, 0x80, 0x80))
+    _set_run_font(run, size=12, bold=True, color=RGBColor(0x00, 0x00, 0x00))
 
     paragraph = cell.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.paragraph_format.space_after = Pt(2)
     run = paragraph.add_run(f"File: {missing_path}")
-    _set_run_font(run, size=8.5, italic=True, color=MUTED)
+    _set_run_font(run, size=10, italic=True, color=MUTED)
 
     paragraph = cell.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.paragraph_format.space_after = Pt(12)
     run = paragraph.add_run("Letakkan gambar final di folder figures/ lalu ganti placeholder ini.")
-    _set_run_font(run, size=8.5, italic=True, color=MUTED)
+    _set_run_font(run, size=10, italic=True, color=MUTED)
 
     _add_caption(doc, caption, figure=True)
 
@@ -492,8 +495,8 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.paragraph_format.space_after = Pt(4)
-    run = paragraph.add_run(meta.get("doc_type", "ARTIKEL ILMIAH — STATISTIKA"))
-    _set_run_font(run, size=11, bold=True, color=MUTED)
+    run = paragraph.add_run(meta.get("doc_type", "ARTIKEL ILMIAH - STATISTIKA"))
+    _set_run_font(run, size=12, bold=True, color=MUTED)
 
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -501,7 +504,7 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
     paragraph.paragraph_format.space_after = Pt(8)
     paragraph.paragraph_format.line_spacing = 1.15
     run = paragraph.add_run(meta.get("title", "Judul artikel"))
-    _set_run_font(run, size=22, bold=True, color=ACCENT)
+    _set_run_font(run, size=16, bold=True, color=ACCENT)
 
     if meta.get("subtitle"):
         paragraph = doc.add_paragraph()
@@ -509,12 +512,12 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
         paragraph.paragraph_format.space_after = Pt(10)
         paragraph.paragraph_format.line_spacing = 1.15
         run = paragraph.add_run(meta["subtitle"])
-        _set_run_font(run, size=12, italic=True, color=MUTED)
+        _set_run_font(run, size=14, italic=True, color=MUTED)
 
     rule = doc.add_paragraph()
     rule.paragraph_format.space_before = Pt(6)
     rule.paragraph_format.space_after = Pt(24)
-    _add_bottom_border(rule, color="1F3A5F", size=10)
+    _add_bottom_border(rule, color="000000", size=10)
 
     members = [member.strip() for member in meta.get("members", "").split(";") if member.strip()]
     if members:
@@ -522,19 +525,19 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.space_after = Pt(3)
         run = paragraph.add_run("Disusun oleh:")
-        _set_run_font(run, size=11, bold=True)
+        _set_run_font(run, size=12, bold=True)
         for member in members:
             paragraph = doc.add_paragraph()
             paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
             paragraph.paragraph_format.space_after = Pt(1)
             paragraph.paragraph_format.line_spacing = 1.1
             run = paragraph.add_run(member)
-            _set_run_font(run, size=11)
+            _set_run_font(run, size=12)
         paragraph = doc.add_paragraph()
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
         paragraph.paragraph_format.space_after = Pt(2)
         run = paragraph.add_run(meta.get("author", ""))
-        _set_run_font(run, size=10.5, italic=True, color=MUTED)
+        _set_run_font(run, size=12, italic=True, color=MUTED)
         cover_lines = [
             ("Mata kuliah", meta.get("course", "Statistika")),
             ("Dosen pengampu", meta.get("lecturer", "[Nama Dosen]")),
@@ -556,9 +559,9 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
         paragraph.paragraph_format.space_after = Pt(2)
         paragraph.paragraph_format.line_spacing = 1.15
         run = paragraph.add_run(f"{label}: ")
-        _set_run_font(run, size=11, bold=True)
+        _set_run_font(run, size=12, bold=True)
         run = paragraph.add_run(value)
-        _set_run_font(run, size=11)
+        _set_run_font(run, size=12)
 
     for _ in range(3):
         doc.add_paragraph()
@@ -566,7 +569,7 @@ def _add_cover(doc: Document, meta: dict[str, str]) -> None:
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = paragraph.add_run(meta.get("date", "November 2026"))
-    _set_run_font(run, size=11, italic=True, color=MUTED)
+    _set_run_font(run, size=12, italic=True, color=MUTED)
 
     doc.add_page_break()
 
@@ -585,13 +588,13 @@ def _add_body_paragraph(
         paragraph.paragraph_format.first_line_indent = Cm(0)
         paragraph.paragraph_format.line_spacing = 1.15
         paragraph.paragraph_format.space_after = Pt(4)
-        size = 11
+        size = 12
     elif references:
         paragraph.paragraph_format.first_line_indent = Cm(-1.27)
         paragraph.paragraph_format.left_indent = Cm(1.27)
         paragraph.paragraph_format.line_spacing = 1.15
         paragraph.paragraph_format.space_after = Pt(6)
-        size = 11
+        size = 12
     else:
         paragraph.paragraph_format.first_line_indent = Cm(1.27)
         paragraph.paragraph_format.line_spacing = 1.5
@@ -616,7 +619,7 @@ def _add_numbered(doc: Document, number: str, text: str) -> None:
     paragraph.paragraph_format.line_spacing = 1.15
     paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     run = paragraph.add_run(f"{number}. ")
-    _set_run_font(run, size=12, bold=True)
+    _set_run_font(run, size=12)
     _add_inline_runs(paragraph, text, size=12)
 
 
@@ -739,7 +742,7 @@ def build_paper_docx(
                 heading_paragraph.paragraph_format.space_before = Pt(0)
                 heading_paragraph.paragraph_format.space_after = Pt(8)
                 for run in heading_paragraph.runs:
-                    _set_run_font(run, size=12, bold=True)
+                    _set_run_font(run, size=14, bold=True)
             index += 1
             continue
 
@@ -839,7 +842,7 @@ def build_paper_docx(
             paragraph.paragraph_format.space_after = Pt(6)
             paragraph.paragraph_format.line_spacing = 1.15
             paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-            _add_inline_runs(paragraph, stripped[2:].strip(), size=11)
+            _add_inline_runs(paragraph, stripped[2:].strip(), size=12)
             index += 1
             continue
 

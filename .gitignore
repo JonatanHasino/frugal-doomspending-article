@@ -33,3 +33,7 @@ archive/original/STATISTIKA UAS_original.docx
 # Local virtual environment artefacts
 .env
 .env.*
+
+# Manual Word edits kept locally as a backup
+archive/original/STATISTIKA_UAS_revised_user_edited.docx
+archive/original/STATISTIKA_UAS_revised_user_edited.pdf

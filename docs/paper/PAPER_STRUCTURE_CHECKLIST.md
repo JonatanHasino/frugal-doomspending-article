@@ -7,7 +7,7 @@ This checklist maps the revised manuscript to the structure in `docs/reference/P
 | Structure component | Present in `paper.md` | Present in `STATISTIKA_UAS_revised.docx` | Notes |
 |---|---|---|---|
 | Title | ✅ Front matter + cover | ✅ | Descriptive title and subtitle |
-| Abstract | ✅ `## Abstrak` (Indonesian) and `## Abstract` (English) | ✅ | Indonesian abstract 246 words; English abstract 249 words (within 150–250) |
+| Abstract | ✅ `## Abstrak` (Indonesian) and `## Abstract` (English) | ✅ | Indonesian abstract 249 words; English abstract 247 words (within 150–250) |
 | Keywords | ✅ `**Kata kunci:**` and `**Keywords:**` | ✅ | 7 keywords |
 | Introduction | ✅ Section 1 (1.1–1.5) | ✅ | Hook, background, problem, objectives, significance, scope, thesis, roadmap |
 | Literature Review | ✅ Section 2 (2.1–2.4) | ✅ | Behavioural economics, social comparison, social-media statistics, synthesis |

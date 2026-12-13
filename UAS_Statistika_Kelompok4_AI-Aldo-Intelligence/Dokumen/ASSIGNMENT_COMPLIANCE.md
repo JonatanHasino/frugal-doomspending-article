@@ -64,7 +64,7 @@ Mapping of the revised manuscript and repository to `Ketentuan Jurnal Statistika
 | Data-based recommendations | §5.3 and §6 |
 | Limitations and future research | §5.4 |
 | Journal structure | Title, Abstract, Introduction, Literature Review, Methodology, Results, Discussion, Conclusion, References |
-| Abstract 150–250 words | Indonesian abstract 246 words; English abstract 249 words |
+| Abstract 150–250 words | Indonesian abstract 249 words; English abstract 247 words |
 | APA references, minimum 5 | 30 references, APA 7 style |
 | Labelled tables/figures | Tables 1–13, A1, B1–B2, D1; Figures 1–6, C1 |
 | Scientific language | Indonesian academic prose with consistent terminology |

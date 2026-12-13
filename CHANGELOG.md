@@ -79,3 +79,11 @@ tetapi formatting, struktur kode, pelaporan, dan ketahanan analisis diperbaiki.
 - Menambahkan Tabel 8–13 (ANOVA, Tukey, korelasi, regresi, perbandingan model).
 - Menambahkan data collection protocol, assignment compliance checklist, dan Tabel D1 kontribusi anggota.
 - Memperbarui cover dan front matter dengan identitas Kelompok 4, Program Studi Teknologi Informasi, dan Universitas Internasional Batam.
+
+## Penyuntingan gaya
+
+- Menghapus em dash dan double hyphen dari prosa; tanda pisah kini memakai koma, titik dua, tanda kurung, atau kalimat baru.
+- Mengurangi frasa template: "dengan demikian", "perlu dicatat", "tidak hanya ... tetapi juga", "di mana", "yang mana".
+- Memecah kalimat panjang dan menyesuaikan kembali abstrak ke 249 kata (Indonesia) dan 247 kata (Inggris).
+- Menyusun ulang beberapa paragraf dan run-in heading agar lebih langsung.
+- Menyeragamkan format teks: Times New Roman, warna hitam, ukuran 12 untuk isi, 14 untuk subbab, dan 16 untuk bab.
